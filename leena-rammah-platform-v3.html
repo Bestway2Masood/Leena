@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leena S. Rammah — Humanitarian Career Navigator</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap');
+:root {
+  --un-blue:#009edb; --un-deep:#0a3161; --sand:#f5f0e8; --warm:#fdfcfa;
+  --olive:#5c6b3a; --gold:#c9973a; --ink:#1a1a2e; --muted:#6b7080;
+  --border:#e0dbd0; --card:#fff; --success:#1db87c; --warn:#f4a34a;
+  --purple:#8e44ad; --red:#c0392b; --teal:#16a085;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--warm);color:var(--ink);min-height:100vh}
+
+/* HEADER */
+.site-header{background:var(--un-deep);color:#fff;padding:0 32px}
+.header-top{display:flex;align-items:center;justify-content:space-between;padding:18px 0 14px;border-bottom:1px solid rgba(255,255,255,.12)}
+.header-name{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:700}
+.header-name span{display:block;font-size:11px;font-weight:400;font-family:'DM Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:4px}
+.header-badges{display:flex;gap:8px;flex-wrap:wrap}
+.hbadge{font-size:11px;color:rgba(255,255,255,.7);background:rgba(255,255,255,.1);padding:4px 10px;border-radius:999px;font-weight:500}
+.main-nav{display:flex;gap:0;overflow-x:auto}
+.main-nav a{display:block;text-decoration:none;color:rgba(255,255,255,.6);font-size:12px;font-weight:500;letter-spacing:.05em;text-transform:uppercase;padding:13px 18px;cursor:pointer;white-space:nowrap;border-bottom:2.5px solid transparent;transition:all .2s}
+.main-nav a:hover{color:#fff;border-color:rgba(255,255,255,.3)}
+.main-nav a.active{color:#fff;border-color:var(--un-blue)}
+
+/* AI ADVISOR FLOAT */
+.ai-float{position:fixed;bottom:28px;right:28px;z-index:999;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+.ai-fab{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--un-blue),var(--un-deep));border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:22px;box-shadow:0 4px 20px rgba(0,158,219,.4);transition:transform .2s}
+.ai-fab:hover{transform:scale(1.08)}
+/* ── INLINE ADVISOR (prep tab) ── */
+.inline-advisor{background:#141e2e;border-radius:14px;overflow:hidden;margin-bottom:20px;display:none;border:1px solid rgba(77,216,164,.2)}
+.inline-advisor.open{display:block}
+.iadv-eyebrow{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#4dd8a4;padding:11px 16px 0;display:block}
+.iadv-context{display:flex;align-items:center;justify-content:space-between;padding:4px 16px 10px;border-bottom:1px solid rgba(255,255,255,.06)}
+.iadv-context span{font-size:13px;font-weight:600;color:#fff}
+.iadv-close-btn{background:none;border:none;color:rgba(255,255,255,.4);cursor:pointer;font-size:16px;font-family:'DM Sans',sans-serif;transition:color .2s}
+.iadv-close-btn:hover{color:#fff}
+.iadv-msgs{padding:14px;display:flex;flex-direction:column;gap:8px;max-height:240px;overflow-y:auto}
+.iadv-msg{padding:10px 13px;border-radius:12px;font-size:13px;line-height:1.6;max-width:92%}
+.iadv-msg.bot{background:#1e2d42;color:rgba(255,255,255,.88);align-self:flex-start;border-radius:3px 12px 12px 12px}
+.iadv-msg.user{background:linear-gradient(135deg,#1a6a8a,#009edb);color:#fff;align-self:flex-end;border-radius:12px 3px 12px 12px}
+.iadv-input-row{display:flex;gap:8px;padding:10px 14px;border-top:1px solid rgba(255,255,255,.06);background:rgba(255,255,255,.02)}
+.iadv-input-row input{flex:1;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:9px 12px;font-size:13px;font-family:'DM Sans',sans-serif;color:#fff;outline:none}
+.iadv-input-row input::placeholder{color:rgba(255,255,255,.3)}
+.iadv-input-row input:focus{border-color:#4dd8a4}
+.iadv-send{background:#4dd8a4;color:#141e2e;border:none;border-radius:8px;padding:9px 16px;font-size:13px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif}
+/* ASK ADVISOR BUTTON */
+.ask-advisor-btn{display:inline-flex;align-items:center;gap:7px;background:#141e2e;color:#4dd8a4;border:1px solid rgba(77,216,164,.35);border-radius:9px;padding:9px 15px;font-size:12px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .2s;letter-spacing:.02em}
+.ask-advisor-btn:hover{background:rgba(77,216,164,.1);border-color:#4dd8a4}
+.ask-advisor-btn .adv-dot{width:7px;height:7px;border-radius:50%;background:#4dd8a4;display:inline-block;animation:advpulse 2s infinite;flex-shrink:0}
+@keyframes advpulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.8)}}
+/* PREP CARD STYLES */
+.prep-qcard{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:22px;margin-bottom:12px;transition:border-color .2s}
+.prep-qcard.open{border-color:#b3d9f5;background:#fafcff}
+.prep-qheader{display:flex;align-items:flex-start;justify-content:space-between;cursor:pointer;gap:12px;user-select:none}
+.prep-qnum{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+.prep-qtext{font-size:14px;font-weight:600;color:var(--un-deep);line-height:1.5;flex:1}
+.prep-toggle-icon{font-size:20px;color:var(--border);transition:transform .22s;flex-shrink:0;line-height:1;margin-top:1px}
+.prep-qcard.open .prep-toggle-icon{transform:rotate(180deg);color:var(--un-blue)}
+.prep-body{display:none;margin-top:14px;padding-top:14px;border-top:1px solid var(--border)}
+.prep-qcard.open .prep-body{display:block}
+.prep-tip-box{background:var(--sand);border-radius:9px;padding:13px 15px;font-size:13px;color:var(--muted);line-height:1.6}
+.prep-tip-box strong{color:var(--ink)}
+.adv-typing{display:flex;gap:4px;padding:4px 0;align-items:center}
+.adv-typing span{width:5px;height:5px;border-radius:50%;background:#4dd8a4;animation:blink .9s infinite}
+.adv-typing span:nth-child(2){animation-delay:.2s}
+.adv-typing span:nth-child(3){animation-delay:.4s}
+
+.ai-panel{width:360px;background:var(--card);border:1px solid var(--border);border-radius:18px;box-shadow:0 12px 40px rgba(10,49,97,.18);overflow:hidden;display:none}
+.ai-panel.open{display:flex;flex-direction:column}
+.ai-panel-header{background:var(--un-deep);color:#fff;padding:16px 20px;display:flex;align-items:center;justify-content:space-between}
+.ai-panel-header h3{font-size:15px;font-weight:600;display:flex;align-items:center;gap:8px}
+.ai-close{background:none;border:none;color:rgba(255,255,255,.7);cursor:pointer;font-size:18px;line-height:1}
+.ai-messages{flex:1;padding:16px;display:flex;flex-direction:column;gap:10px;max-height:320px;overflow-y:auto}
+.ai-msg{padding:10px 13px;border-radius:12px;font-size:13px;line-height:1.6;max-width:90%}
+.ai-msg.bot{background:var(--sand);color:var(--ink);align-self:flex-start;border-radius:4px 12px 12px 12px}
+.ai-msg.user{background:var(--un-blue);color:#fff;align-self:flex-end;border-radius:12px 4px 12px 12px}
+.ai-input-row{display:flex;gap:8px;padding:12px 16px;border-top:1px solid var(--border)}
+.ai-input-row input{flex:1;border:1.5px solid var(--border);border-radius:10px;padding:9px 12px;font-size:13px;font-family:'DM Sans',sans-serif;outline:none}
+.ai-input-row input:focus{border-color:var(--un-blue)}
+.ai-input-row button{background:var(--un-blue);color:#fff;border:none;border-radius:10px;padding:9px 14px;font-size:13px;cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:600}
+.ai-typing-dots{display:flex;gap:4px;padding:4px 0}
+.ai-typing-dots span{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:blink .9s infinite}
+.ai-typing-dots span:nth-child(2){animation-delay:.2s}
+.ai-typing-dots span:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,80%,100%{opacity:.2}40%{opacity:1}}
+
+/* SCREENS */
+.screen{display:none}
+.screen.active{display:block}
+
+/* HOME */
+.home-hero{background:linear-gradient(135deg,var(--un-deep) 0%,#0e4a8a 65%,#1565c0 100%);color:#fff;padding:56px 40px 44px;position:relative;overflow:hidden}
+.home-hero::before{content:'';position:absolute;top:-100px;right:-100px;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(0,158,219,.15) 0%,transparent 70%);pointer-events:none}
+.hero-eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--un-blue);font-weight:600;margin-bottom:14px}
+.hero-headline{font-family:'Cormorant Garamond',serif;font-size:clamp(30px,5vw,54px);font-weight:700;line-height:1.1;max-width:640px;margin-bottom:16px}
+.hero-headline em{font-style:italic;color:rgba(255,255,255,.65)}
+.hero-sub{font-size:14px;color:rgba(255,255,255,.6);max-width:500px;line-height:1.7;margin-bottom:32px}
+.hero-stats{display:flex;gap:36px;flex-wrap:wrap}
+.hstat-num{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:700}
+.hstat-label{font-size:11px;color:rgba(255,255,255,.45);text-transform:uppercase;letter-spacing:.06em;margin-top:2px}
+
+.sector-intro{max-width:1080px;margin:0 auto;padding:44px 40px 8px}
+.sec-label{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--muted);margin-bottom:8px}
+.sec-heading{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:700;color:var(--un-deep);margin-bottom:4px}
+.sec-sub{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:28px}
+
+.sector-grid{max-width:1080px;margin:0 auto;padding:8px 40px 56px;display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px}
+.sector-tile{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:26px 24px;cursor:pointer;transition:all .22s;position:relative;overflow:hidden}
+.sector-tile::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--tc,var(--un-blue));border-radius:14px 14px 0 0}
+.sector-tile:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(10,49,97,.12);border-color:transparent}
+.tile-icon{font-size:26px;margin-bottom:12px;display:block}
+.tile-title{font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:700;margin-bottom:6px;color:var(--un-deep)}
+.tile-desc{font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:14px}
+.tile-lead{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--tc,var(--un-blue));padding:3px 9px;border-radius:999px;background:rgba(0,0,0,.04)}
+.tile-arrow{position:absolute;bottom:22px;right:22px;font-size:16px;color:var(--border);transition:color .2s}
+.sector-tile:hover .tile-arrow{color:var(--tc,var(--un-blue))}
+
+/* BACK */
+.back-btn{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:500;color:var(--muted);cursor:pointer;border:none;background:none;font-family:'DM Sans',sans-serif;margin-bottom:28px;transition:color .2s;padding:0}
+.back-btn:hover{color:var(--un-deep)}
+
+/* THEME SCREEN */
+.theme-screen{max-width:1080px;margin:0 auto;padding:36px 40px}
+.theme-hero{background:var(--un-deep);border-radius:16px;padding:36px;color:#fff;margin-bottom:28px;position:relative;overflow:hidden}
+.theme-hero::after{content:attr(data-icon);position:absolute;right:36px;top:50%;transform:translateY(-50%);font-size:72px;opacity:.1;pointer-events:none}
+.theme-lead-badge{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.12);color:rgba(255,255,255,.85);padding:5px 13px;border-radius:999px;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-bottom:14px}
+.theme-title{font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:700;margin-bottom:10px;line-height:1.1}
+.theme-desc{font-size:13px;color:rgba(255,255,255,.65);max-width:540px;line-height:1.7}
+
+/* TABS */
+.tab-bar{display:flex;gap:3px;margin-bottom:26px;background:var(--sand);padding:4px;border-radius:12px;width:fit-content;flex-wrap:wrap}
+.tab{padding:8px 16px;border-radius:9px;font-size:12px;font-weight:500;cursor:pointer;transition:all .18s;color:var(--muted);border:none;background:none;font-family:'DM Sans',sans-serif;white-space:nowrap}
+.tab.active{background:#fff;color:var(--un-deep);box-shadow:0 1px 4px rgba(0,0,0,.1);font-weight:600}
+.panel{display:none}
+.panel.active{display:block}
+
+/* RESOURCE CARDS */
+.resource-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.resource-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;transition:box-shadow .2s}
+.resource-card:hover{box-shadow:0 4px 16px rgba(10,49,97,.08)}
+.rtype{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.resource-card h4{font-family:'Cormorant Garamond',serif;font-size:16px;font-weight:700;color:var(--un-deep);margin-bottom:5px;line-height:1.3}
+.resource-card p{font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:12px}
+.rlink{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;color:var(--un-blue);text-decoration:none;cursor:pointer;transition:gap .15s}
+.rlink:hover{gap:7px}
+
+/* JOB SUITABILITY */
+.suit-wrap{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:28px;margin-bottom:20px}
+.suit-wrap h3{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;color:var(--un-deep);margin-bottom:6px}
+.suit-wrap p{font-size:13px;color:var(--muted);margin-bottom:18px}
+.form-group{margin-bottom:16px}
+.form-group label{display:block;font-size:12px;font-weight:600;margin-bottom:5px;color:var(--ink);letter-spacing:.03em}
+.form-group input,.form-group textarea,.form-group select{width:100%;padding:10px 13px;border:1.5px solid var(--border);border-radius:10px;font-size:13px;font-family:'DM Sans',sans-serif;background:var(--card);color:var(--ink);outline:none;transition:border-color .2s}
+.form-group input:focus,.form-group textarea:focus{border-color:var(--un-blue)}
+.form-group textarea{min-height:100px;resize:vertical}
+.ai-btn{display:inline-flex;align-items:center;gap:7px;background:var(--un-deep);color:#fff;border:none;border-radius:10px;padding:11px 20px;font-size:13px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;transition:background .2s}
+.ai-btn:hover{background:var(--un-blue)}
+.ai-btn.ghost{background:transparent;color:var(--un-deep);border:1.5px solid var(--border)}
+.ai-btn.ghost:hover{border-color:var(--un-blue);color:var(--un-blue)}
+
+/* AI OUTPUT BOX */
+.ai-output-box{background:#f0f7ff;border:1.5px solid #b3d9f5;border-radius:12px;padding:20px;margin-top:16px;position:relative;display:none}
+.ai-output-box.visible{display:block}
+.ai-output-tag{position:absolute;top:-11px;left:16px;background:var(--un-blue);color:#fff;font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:3px 10px;border-radius:999px}
+.ai-output-box p,.ai-output-box div{font-size:13px;line-height:1.75;color:var(--ink)}
+.typing{display:flex;gap:4px;padding:4px 0}
+.typing span{width:6px;height:6px;border-radius:50%;background:var(--un-blue);animation:blink .9s infinite}
+.typing span:nth-child(2){animation-delay:.2s}
+.typing span:nth-child(3){animation-delay:.4s}
+
+/* SCORE BAR */
+.score-row{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.score-label{font-size:12px;font-weight:600;width:160px;flex-shrink:0;color:var(--ink)}
+.score-bar{flex:1;height:8px;background:var(--border);border-radius:999px;overflow:hidden}
+.score-fill{height:100%;border-radius:999px;background:var(--un-blue);transition:width 1s ease}
+.score-pct{font-size:12px;font-weight:700;color:var(--un-deep);width:36px;text-align:right}
+
+/* JOB CARDS */
+.job-list{display:flex;flex-direction:column;gap:12px}
+.job-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px 20px;display:flex;align-items:flex-start;justify-content:space-between;gap:16px;transition:box-shadow .2s}
+.job-card:hover{box-shadow:0 4px 16px rgba(10,49,97,.08)}
+.job-org{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--un-blue);margin-bottom:4px}
+.job-card h4{font-size:14px;font-weight:600;color:var(--un-deep);margin-bottom:6px}
+.job-meta{display:flex;gap:8px;flex-wrap:wrap}
+.mchip{font-size:11px;padding:3px 8px;border-radius:999px;background:var(--sand);color:var(--muted);font-weight:500}
+.mchip.good{background:#eaf6f0;color:#1a7a4f}
+.apply-btn{background:var(--un-deep);color:#fff;border:none;border-radius:9px;padding:8px 15px;font-size:12px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;white-space:nowrap;transition:background .2s;flex-shrink:0;text-decoration:none;display:inline-block;line-height:1.5}
+.apply-btn:hover{background:var(--un-blue)}
+
+/* INTERVIEW TEST */
+.test-progress{background:var(--sand);border-radius:12px;padding:16px 20px;margin-bottom:20px;display:flex;align-items:center;gap:16px}
+.prog-bar{flex:1;height:6px;background:var(--border);border-radius:999px;overflow:hidden}
+.prog-fill{height:100%;background:var(--un-blue);border-radius:999px;transition:width .4s}
+.prog-text{font-size:12px;font-weight:600;color:var(--muted);white-space:nowrap}
+
+.test-question{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:28px}
+.q-eyebrow{font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--muted);margin-bottom:10px}
+.q-text{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;color:var(--un-deep);margin-bottom:20px;line-height:1.4}
+.answer-options{display:flex;flex-direction:column;gap:10px;margin-bottom:20px}
+.answer-opt{display:flex;align-items:flex-start;gap:12px;padding:13px 16px;border:1.5px solid var(--border);border-radius:10px;cursor:pointer;transition:all .18s;background:var(--card)}
+.answer-opt:hover{border-color:var(--un-blue);background:#f0f7ff}
+.answer-opt.selected{border-color:var(--un-blue);background:#e8f4fd}
+.answer-opt.correct{border-color:var(--success);background:#eaf6f0}
+.answer-opt.wrong{border-color:#e74c3c;background:#fdf0f0}
+.opt-letter{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;transition:all .18s}
+.answer-opt.selected .opt-letter{border-color:var(--un-blue);background:var(--un-blue);color:#fff}
+.answer-opt.correct .opt-letter{border-color:var(--success);background:var(--success);color:#fff}
+.answer-opt.wrong .opt-letter{border-color:#e74c3c;background:#e74c3c;color:#fff}
+.opt-text{font-size:13px;line-height:1.5;padding-top:2px}
+.q-feedback{padding:13px 16px;border-radius:10px;font-size:13px;line-height:1.5;margin-bottom:16px;display:none}
+.q-feedback.correct-fb{background:#eaf6f0;border:1px solid #a8e6cc;color:#1a5c3a}
+.q-feedback.wrong-fb{background:#fdf0f0;border:1px solid #f5b8b8;color:#7a1a1a}
+.q-feedback.visible{display:block}
+.open-answer textarea{width:100%;padding:12px 14px;border:1.5px solid var(--border);border-radius:10px;font-size:13px;font-family:'DM Sans',sans-serif;outline:none;resize:vertical;min-height:120px;margin-bottom:12px}
+.open-answer textarea:focus{border-color:var(--un-blue)}
+.test-nav{display:flex;gap:10px;align-items:center}
+
+/* RESULTS */
+.results-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:32px;text-align:center}
+.results-ring{font-family:'Cormorant Garamond',serif;font-size:64px;font-weight:700;color:var(--un-blue);margin:16px 0 8px}
+.results-sub{font-size:14px;color:var(--muted);margin-bottom:24px}
+.results-breakdown{text-align:left;margin-bottom:24px}
+
+/* PROFILE */
+.profile-wrap{max-width:900px;margin:0 auto;padding:36px 40px}
+.profile-header{background:var(--un-deep);border-radius:16px;padding:32px;color:#fff;margin-bottom:24px;display:flex;gap:24px;align-items:flex-start}
+.profile-avatar{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--un-blue),#0a3161);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:700;color:#fff;flex-shrink:0}
+.profile-name{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:700;margin-bottom:3px}
+.profile-title{font-size:12px;color:rgba(255,255,255,.55);margin-bottom:10px}
+.pchip{display:inline-block;font-size:11px;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.1);color:rgba(255,255,255,.8);font-weight:500;margin:2px}
+.exp-item{display:flex;gap:18px;padding:16px 0;border-bottom:1px solid var(--border)}
+.exp-item:last-child{border-bottom:none}
+.exp-date{font-size:11px;color:var(--muted);font-weight:500;min-width:100px;padding-top:2px}
+.exp-org{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--un-blue);margin-bottom:2px}
+.exp-title{font-size:14px;font-weight:600;color:var(--un-deep);margin-bottom:1px}
+.exp-loc{font-size:11px;color:var(--muted)}
+
+/* COPY BTN */
+.copy-btn{display:inline-flex;align-items:center;gap:6px;background:var(--sand);color:var(--ink);border:1px solid var(--border);border-radius:8px;padding:7px 12px;font-size:12px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .2s;margin-top:10px}
+.copy-btn:hover{background:var(--un-blue);color:#fff;border-color:var(--un-blue)}
+
+@media(max-width:700px){
+  .site-header{padding:0 16px}
+  .home-hero{padding:36px 20px 28px}
+  .sector-grid,.sector-intro{padding-left:20px;padding-right:20px}
+  .theme-screen,.profile-wrap{padding:24px 20px}
+  .profile-header{flex-direction:column}
+  .theme-hero::after{display:none}
+  .ai-panel{width:calc(100vw - 32px)}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="header-top">
+    <div class="header-name">
+      <span>Humanitarian Career Navigator</span>
+      Leena S. Rammah
+    </div>
+    <div class="header-badges">
+      <span class="hbadge">✦ UNICEF Master Trainer</span>
+      <span class="hbadge">INEE Member</span>
+      <span class="hbadge">20+ Yrs UN/INGO</span>
+    </div>
+  </div>
+  <nav class="main-nav">
+    <a class="active" onclick="goHome(this)">Overview</a>
+    <a onclick="goHome(this);setTimeout(()=>document.getElementById('sectors').scrollIntoView({behavior:'smooth'}),80)">Thematic Areas</a>
+    <a onclick="showMain('profile',this)">My Profile</a>
+  </nav>
+</header>
+
+<!-- AI ADVISOR FLOAT -->
+<div class="ai-float">
+  <div class="ai-panel" id="ai-panel">
+    <div class="ai-panel-header">
+      <h3>🤖 AI Technical Advisor</h3>
+      <button class="ai-close" onclick="toggleAdvisor()">✕</button>
+    </div>
+    <div class="ai-messages" id="ai-messages">
+      <div class="ai-msg bot">Hi Leena! I'm your personal AI advisor. Ask me anything — sector knowledge, UN terminology, how to phrase experience, what a hiring panel looks for, policy questions, or strategy for your next move. I know your CV well.</div>
+    </div>
+    <div class="ai-input-row">
+      <input type="text" id="ai-input" placeholder="Ask anything…" onkeydown="if(event.key==='Enter')sendAdvisor()">
+      <button onclick="sendAdvisor()">Ask</button>
+    </div>
+  </div>
+  <button class="ai-fab" onclick="toggleAdvisor()" title="AI Technical Advisor">🤖</button>
+</div>
+
+<!-- HOME -->
+<div class="screen active" id="screen-home">
+  <div class="home-hero">
+    <div class="hero-eyebrow">UN · INGO · Humanitarian & Development</div>
+    <div class="hero-headline">Your <em>personalised</em> gateway to<br>humanitarian career excellence.</div>
+    <div class="hero-sub">Built around Leena's expertise spanning UNICEF, ILO, UNDP, World Bank, USAID and more — explore thematic areas, run job suitability checks, generate cover letters, tweak your CV and practise with interactive tests.</div>
+    <div class="hero-stats">
+      <div><div class="hstat-num">12+</div><div class="hstat-label">UN & INGO Partners</div></div>
+      <div><div class="hstat-num">15+</div><div class="hstat-label">Countries Served</div></div>
+      <div><div class="hstat-num">20</div><div class="hstat-label">Years of Impact</div></div>
+    </div>
+  </div>
+  <div class="sector-intro" id="sectors">
+    <div class="sec-label">Explore by thematic area</div>
+    <div class="sec-heading">UN / INGO Humanitarian & Development Sectors</div>
+    <div class="sec-sub">Click any sector to access resources, run job suitability analysis, generate applications, and take interactive knowledge tests.</div>
+  </div>
+  <div class="sector-grid">
+    <div class="sector-tile" style="--tc:#009edb" onclick="openTheme('eie')">
+      <span class="tile-icon">📚</span>
+      <div class="tile-title">Education in Emergencies</div>
+      <div class="tile-desc">EiE policy, ECD programming, teacher training in crisis and post-conflict settings, INEE standards.</div>
+      <div class="tile-lead">🔵 UNICEF Lead</div><div class="tile-arrow">→</div>
+    </div>
+    <div class="sector-tile" style="--tc:#5c6b3a" onclick="openTheme('cl')">
+      <span class="tile-icon">🤝</span>
+      <div class="tile-title">Child Labour & Child Protection</div>
+      <div class="tile-desc">ILO frameworks, CPWG coordination, national action plans and social protection integration.</div>
+      <div class="tile-lead">🟢 ILO Lead</div><div class="tile-arrow">→</div>
+    </div>
+    <div class="sector-tile" style="--tc:#c9973a" onclick="openTheme('gender')">
+      <span class="tile-icon">⚖️</span>
+      <div class="tile-title">Gender Equality & Women's Empowerment</div>
+      <div class="tile-desc">Gender observatories, workforce indicators, MENA regional analysis.</div>
+      <div class="tile-lead">🟡 UN Women / World Bank</div><div class="tile-arrow">→</div>
+    </div>
+    <div class="sector-tile" style="--tc:#8e44ad" onclick="openTheme('ecd')">
+      <span class="tile-icon">🧒</span>
+      <div class="tile-title">Early Childhood Development</div>
+      <div class="tile-desc">ECD toolkit, emergency kits, trainer-of-trainers programmes and curriculum development.</div>
+      <div class="tile-lead">🟣 UNICEF / WHO Lead</div><div class="tile-arrow">→</div>
+    </div>
+    <div class="sector-tile" style="--tc:#c0392b" onclick="openTheme('diaspora')">
+      <span class="tile-icon">🌍</span>
+      <div class="tile-title">Diaspora Engagement & Migration</div>
+      <div class="tile-desc">Diaspora programming, community outreach, USAID & IOM frameworks.</div>
+      <div class="tile-lead">🔴 USAID / IOM Lead</div><div class="tile-arrow">→</div>
+    </div>
+    <div class="sector-tile" style="--tc:#16a085" onclick="openTheme('ph')">
+      <span class="tile-icon">🏥</span>
+      <div class="tile-title">Public Health & Population Development</div>
+      <div class="tile-desc">Road safety, reproductive health, WHO evaluation, health systems strengthening.</div>
+      <div class="tile-lead">🟦 WHO / World Bank</div><div class="tile-arrow">→</div>
+    </div>
+  </div>
+</div>
+
+<!-- PROFILE -->
+<div class="screen" id="screen-profile">
+  <div class="profile-wrap">
+    <button class="back-btn" onclick="goHome()">← Overview</button>
+    <div class="profile-header">
+      <div class="profile-avatar">LR</div>
+      <div>
+        <div class="profile-name">Leena S. Rammah</div>
+        <div class="profile-title">Humanitarian Development Specialist · ECD Master Trainer · Westlake, OH, USA</div>
+        <div><span class="pchip">UNICEF Certified</span><span class="pchip">INEE Member</span><span class="pchip">Arabic · English · French</span><span class="pchip">MENA Specialist</span><span class="pchip">Intervention Specialist</span></div>
+      </div>
+    </div>
+    <div class="sec-label" style="margin-bottom:14px">Career Timeline</div>
+    <div id="timeline"></div>
+  </div>
+</div>
+
+<!-- DYNAMIC THEME SCREEN -->
+<div class="screen" id="screen-theme">
+  <div class="theme-screen">
+    <button class="back-btn" onclick="goHome()">← Back to Overview</button>
+    <div class="theme-hero" id="theme-hero-block" data-icon="📚">
+      <div class="theme-lead-badge" id="theme-lead-badge">🔵 UNICEF</div>
+      <div class="theme-title" id="theme-title">Theme</div>
+      <div class="theme-desc" id="theme-desc">Description</div>
+    </div>
+    <div class="tab-bar">
+      <button class="tab active" onclick="switchTab(this,'learn')">📖 Learn</button>
+      <button class="tab" onclick="switchTab(this,'suitability')">✅ Job Suitability</button>
+      <button class="tab" onclick="switchTab(this,'jobs')">💼 Opportunities</button>
+      <button class="tab" onclick="switchTab(this,'coverletter')">✍️ Cover Letter</button>
+      <button class="tab" onclick="switchTab(this,'cv')">📄 Tweak My CV</button>
+      <button class="tab" onclick="switchTab(this,'prep')">🎯 Prep & Practice</button>
+      <button class="tab" onclick="switchTab(this,'test')">🧠 Knowledge Test</button>
+    </div>
+
+    <!-- LEARN -->
+    <div class="panel active" id="panel-learn"><div class="resource-grid" id="learn-content"></div></div>
+
+    <!-- SUITABILITY -->
+    <div class="panel" id="panel-suitability">
+      <div class="suit-wrap">
+        <h3>Job Suitability Analyser</h3>
+        <p>Paste a job description and let AI score Leena's match against the role requirements.</p>
+        <div class="form-group"><label>Job Title</label><input type="text" id="suit-title" placeholder="e.g. ECD Specialist P-4, UNICEF"></div>
+        <div class="form-group"><label>Paste the Job Description</label><textarea id="suit-jd" placeholder="Copy and paste the full job description here…"></textarea></div>
+        <button class="ai-btn" onclick="runSuitability()">✦ Analyse Suitability</button>
+        <div class="ai-output-box" id="suit-output">
+          <div class="ai-output-tag">AI Suitability Report</div>
+          <div class="typing" id="suit-typing"><span></span><span></span><span></span></div>
+          <div id="suit-result" style="display:none"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- JOBS -->
+    <div class="panel" id="panel-jobs"><div class="job-list" id="jobs-content"></div><p style="font-size:12px;color:var(--muted);margin-top:16px">Links open live portals — UNICEF Jobs, UNJOBS.org, ILO Jobs, IRC Careers.</p></div>
+
+    <!-- COVER LETTER -->
+    <div class="panel" id="panel-coverletter">
+      <div class="suit-wrap">
+        <h3>Cover Letter Generator</h3>
+        <p>Generate a tailored, compelling cover letter for a specific role — grounded in Leena's actual experience.</p>
+        <div class="form-group"><label>Job Title & Organisation</label><input type="text" id="cl-title" placeholder="e.g. Child Labour Programme Officer, ILO Beirut"></div>
+        <div class="form-group"><label>Key requirements from the JD (optional)</label><textarea id="cl-jd" placeholder="Paste key requirements or competencies from the job description…" style="min-height:80px"></textarea></div>
+        <div class="form-group"><label>Tone</label>
+          <select id="cl-tone"><option>Warm & Professional</option><option>Formal & Authoritative</option><option>Confident & Direct</option></select>
+        </div>
+        <button class="ai-btn" onclick="generateCoverLetter()">✦ Generate Cover Letter</button>
+        <div class="ai-output-box" id="cl-output">
+          <div class="ai-output-tag">AI-Generated Cover Letter</div>
+          <div class="typing" id="cl-typing"><span></span><span></span><span></span></div>
+          <div id="cl-result" style="display:none"></div>
+          <button class="copy-btn" id="cl-copy" style="display:none" onclick="copyText('cl-result')">📋 Copy Letter</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CV TWEAKER -->
+    <div class="panel" id="panel-cv">
+      <div class="suit-wrap">
+        <h3>CV Tweaker for This Role</h3>
+        <p>Get targeted, line-by-line recommendations to sharpen Leena's CV for a specific position — including keywords, reordering and gap framing.</p>
+        <div class="form-group"><label>Role you're applying for</label><input type="text" id="cv-title" placeholder="e.g. Gender Equality Consultant, World Bank MENA"></div>
+        <div class="form-group"><label>Key competencies required (from JD)</label><textarea id="cv-jd" placeholder="e.g. Gender mainstreaming, capacity building, quantitative analysis, stakeholder engagement…" style="min-height:80px"></textarea></div>
+        <button class="ai-btn" onclick="tweakCV()">✦ Generate CV Recommendations</button>
+        <div class="ai-output-box" id="cv-output">
+          <div class="ai-output-tag">CV Optimisation Report</div>
+          <div class="typing" id="cv-typing"><span></span><span></span><span></span></div>
+          <div id="cv-result" style="display:none"></div>
+          <button class="copy-btn" id="cv-copy" style="display:none" onclick="copyText('cv-result')">📋 Copy Recommendations</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PREP -->
+    <div class="panel" id="panel-prep">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap;gap:10px">
+        <div>
+          <div class="sec-label">Preparation & Practice</div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;color:var(--un-deep)" id="prep-heading">Deep Interview Questions with Coaching Notes</div>
+        </div>
+        <button class="ask-advisor-btn" onclick="toggleInlineAdvisor()">
+          <span class="adv-dot"></span> Ask Your Advisor
+        </button>
+      </div>
+      <!-- INLINE ADVISOR -->
+      <div class="inline-advisor" id="prep-inline-adv">
+        <span class="iadv-eyebrow">AI ADVISOR</span>
+        <div class="iadv-context">
+          <span id="iadv-context-label">Ask about any question or concept in this sector</span>
+          <button class="iadv-close-btn" onclick="document.getElementById('prep-inline-adv').classList.remove('open')">✕ Close</button>
+        </div>
+        <div class="iadv-msgs" id="iadv-msgs">
+          <div class="iadv-msg bot">Ready to discuss <strong id="iadv-theme-name" style="color:#4dd8a4">this sector</strong> in context. Ask me anything — apply a scenario, challenge a concept, or connect this to something you've seen in the field.</div>
+        </div>
+        <div class="iadv-input-row">
+          <input type="text" id="iadv-input" placeholder="Ask a question or apply the scenario…" onkeydown="if(event.key==='Enter')sendInline()">
+          <button class="iadv-send" onclick="sendInline()">→</button>
+        </div>
+      </div>
+      <div id="prep-content"></div>
+    </div>
+
+    <!-- TEST -->
+    <div class="panel" id="panel-test">
+      <div class="test-progress">
+        <span style="font-size:12px;font-weight:600;color:var(--un-deep)">Knowledge Test</span>
+        <div class="prog-bar"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
+        <span class="prog-text" id="prog-text">0 / 0</span>
+      </div>
+      <div id="test-content"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── DATA ──
+const LEENA_CV = `Leena S. Rammah — Humanitarian Development Specialist. 
+UNICEF Certified Master ECD Trainer of Trainers. INEE ECD Consultative Group Member. 20+ years with UN agencies: WHO, UNICEF, UNDP, ILO, ESCWA, World Bank, USAID. 
+Experience: ESL Teacher/Case Manager (Newcomers School, 2024-present); Diaspora Engagement Specialist (USAID, 2023); Gender Equality Consultant (World Bank, 2023); Public Health & PopDev (World Bank, 2022-2023); Child Labour Coordinator & Programme Officer (ILO Syria, 2017-2021); Education & ECD Senior Expert (ESCWA/UNOPS Lebanon, 2016); ECD Financing Study (R4D Lebanon, 2016); ECD Senior Expert (UNICEF Saudi Arabia, 2015); Education & ECD Consultant (Save the Children Lebanon, 2014); Developmental Consultant (UNICEF Rwanda, 2014; UNICEF South Sudan, 2013); ECD Consultant (UNICEF Swaziland, 2011); ECD Trainer/Lecturer (Damascus, 2009-2011); UNDP Syria Consultant (2009); WHO Syria Consultant (2005-2006); ECD Officer UNICEF Syria (2007-2009); Intervention Specialist Cleveland School District (2002-2005).
+Education: Master Special Education Notre Dame College 2006; Teacher Licensure Notre Dame 2004; Computer Animation Kent State 2001; BA French Literature University of Damascus 1995.
+Languages: Arabic (native), English (fluent), French (moderate). 
+Key skills: ECD programme design, trainer-of-trainers, CPWG coordination, gender mainstreaming, diaspora engagement, inter-agency coordination, curriculum development, M&E, report writing, advocacy, stakeholder engagement.`;
+
+const THEMES = {
+  eie:{
+    title:'Education in Emergencies',icon:'📚',badge:'🔵 UNICEF — Cluster Lead Agency',
+    bg:'linear-gradient(135deg,#0a3161 0%,#0e4a8a 100%)',
+    desc:'A field where Leena has direct lived expertise — from ECD strategy in Syria to trainer-of-trainers across Rwanda, South Sudan and Swaziland. Co-led by UNICEF and Save the Children within the INEE framework.',
+    resources:[
+      {type:'INEE Framework',title:'Minimum Standards for Education in Emergencies',desc:'The global benchmark for EiE quality and accountability.',url:'https://inee.org/minimum-standards'},
+      {type:'UNICEF Data',title:'UNICEF Education Databank',desc:'Country-by-country learning outcomes, out-of-school children statistics.',url:'https://data.unicef.org/topic/education/'},
+      {type:'UNICEF Strategy',title:'UNICEF Education Strategic Framework 2019–2030',desc:'Learning continuity, teacher support and safe schools in crisis settings.',url:'https://www.unicef.org/education'},
+      {type:'Cluster Tools',title:'Education Cluster Global Website',desc:'Coordination tools, response plans and training packages.',url:'https://educationcluster.net'},
+      {type:'UNICEF Learning',title:'Agora — UNICEF Open Learning Platform',desc:'Free CPD courses on EiE, humanitarian coordination and cluster tools.',url:'https://agora.unicef.org'},
+      {type:'INEE Community',title:'INEE ECD Consultative Group',desc:'Leena is a named member — a direct credential that distinguishes her.',url:'https://inee.org/communities/early-childhood-development'},
+    ],
+    jobs:[
+      {org:'UNICEF',title:'Education in Emergencies Specialist (P-4), Syria',tags:['✓ Exceptional fit','Damascus / Remote','Fixed-term','P4'],url:'https://www.unicef.org/careers/search-our-jobs'},
+      {org:'Save the Children',title:'Education Cluster Co-Coordinator, Lebanon',tags:['✓ Strong fit','Beirut','12-month'],url:'https://jobs.savethechildren.net'},
+      {org:'IRC',title:'Senior Education Manager, MENA Region',tags:['✓ Good fit','Amman / Remote','Long-term'],url:'https://rescue.org/careers'},
+      {org:'NRC',title:'Education Programme Manager, Syria',tags:['✓ Strong fit','Damascus'],url:'https://www.nrc.no/careers'},
+      {org:'UNHCR',title:'Education Officer, MENA',tags:['Good fit','Cairo / Remote','P3'],url:'https://jobs.unhcr.org'},
+    ],
+    prep:[
+      {q:'Describe your experience coordinating with government ministries in education programming.',tip:'Reference Syria MoE/MoH partnerships, UNICEF ECD strategy coordination, and contributions to the National Agenda for the Future of Syria. Quantify outcomes — number of children reached, teachers trained, policy documents produced.'},
+      {q:'How have you adapted ECD curricula for emergency or post-crisis contexts?',tip:'Draw on ECD kit deployments in Rwanda, Swaziland, South Sudan. Mention psychosocial support integration and the UNICEF ECD toolkit\'s 37 items designed for social interaction and post-crisis recovery.'},
+      {q:'What is your approach to trainer-of-trainers programmes in low-resource settings?',tip:'Cite UNICEF Master ECD Trainer certification (New York, 2011). Discuss cascading models, ensuring quality at each tier, local adaptation and sustainability planning.'},
+      {q:'How do you ensure INEE Minimum Standards are applied in your programming?',tip:'Reference INEE consultative group membership directly — this is a powerful credential. Discuss how standards guide M&E design, reporting cycles and cross-sector linkages.'},
+      {q:'Walk me through how you would design a response plan for out-of-school children in a conflict-affected setting.',tip:'Structure: rapid needs assessment → inter-agency cluster activation → phased response (immediate, medium, longer-term) → M&E framework → accountability. Ground every step in your Syria experience.'},
+      {q:'How do you balance standardised approaches with context-specific adaptations in EiE programming?',tip:'Use INEE standards as the quality floor, then your Lebanon/Syria/Rwanda experience to show how you adapted materials, languages and delivery modes.'},
+      {q:'Describe a time you advocated for ECD/education funding in a resource-constrained emergency response.',tip:'Draw on UNICEF Syria ECD strategy work — how you built the case, engaged donors, created funding proposals and reported results to stakeholders.'},
+      {q:'What makes effective multi-agency coordination in the Education Cluster?',tip:'Reference inter-agency meetings as ILO focal point in Syria, working with UNICEF/WFP/UNHCR. Discuss information management, avoiding duplication, and clear mandate delineation.'},
+      {q:'How do you approach monitoring and evaluation in an active conflict or post-crisis education programme?',tip:'Discuss adaptive M&E frameworks — real-time data collection constraints, remote monitoring, proxy indicators, and how you maintained reporting to UNICEF Syria HQ despite access limitations.'},
+      {q:'Describe your experience developing ECD communication materials for diverse audiences.',tip:'Reference UNICEF Syria ECD communication manuals, the Damascus training lectures for mothers and caregivers on brain development, and UNDP Syria communication strategy work.'},
+      {q:'How do you manage the transition from emergency education programming to longer-term development approaches?',tip:'Discuss phased handover to government systems, sustainability planning, capacity building of national staff, and alignment with national education plans. Draw on multi-country ECD experience.'},
+      {q:'What role does psychosocial support play in EiE programming and how have you integrated it?',tip:'Connect ECD kit design (37 items addressing psychosocial issues post-crisis) to Swaziland training and your philosophy of seeing the child as a whole. Reference the Nurturing Care Framework.'},
+      {q:'How do you work with communities and caregivers in education or ECD programme design?',tip:'Reference Damascus ECD training for mothers and caregivers, UNICEF Saudi Arabia work strengthening family-kindergarten relationships, and your general advocacy campaigns experience.'},
+      {q:'Describe a situation where you had to influence policy without direct authority.',tip:'Your INEE consultative group role, UNICEF Syria national strategy development, or ILO National Action Plan work — all required influence across ministries without formal authority.'},
+      {q:'How do you ensure equity and inclusion in ECD or EiE programming, particularly for children with disabilities?',tip:'Draw on your Intervention Specialist background from Cleveland School District (K-12 special needs) — this is a distinctive credential. Connect special education principles to inclusive EiE programming.'},
+      {q:'What is your experience with ECD financing studies and resource mobilisation?',tip:'Reference R4D Lebanon ECD Financing Study (2016) directly — data validation, additional data collection from government agencies, desk review methodology. Also UNICEF Syria ECD proposal writing.'},
+      {q:'How do you use data to identify trends in child education outcomes and adjust programming?',tip:'ILO Syria: periodic data gathering and analysis to identify trends. UNICEF Syria: extensive risk analysis. World Bank PopDev: data coordination across sectors. Connect this cross-agency data experience.'},
+      {q:'Tell me about your experience working in Arab states and MENA contexts specifically.',tip:'Syria (UNICEF, ILO, UNDP, WHO, ESCWA), Lebanon (Save the Children, R4D, USAID, ESCWA), Saudi Arabia (UNICEF) — deep MENA experience. Emphasise Arabic fluency, ministry relationships, and cultural competence.'},
+      {q:'How would you set up a partner coordination mechanism from scratch in a new emergency response?',tip:'Reference 3Ws mapping, cluster participation, inter-agency meetings, focal point roles. Draw on ILO Syria CPWG experience where you served as the agency\'s coordination focal point.'},
+      {q:'What is your vision for the future of ECD in the MENA region post-conflict?',tip:'A values and vision question — speak from 20+ years of evidence. Reference the National Agenda for the Future of Syria, Nurturing Care Framework, and the critical first-1000-days evidence base.'},
+    ],
+    test:[
+      {q:'Which organisation co-leads the Global Education Cluster alongside UNICEF?',type:'mcq',opts:['UNHCR','Save the Children','IRC','UNESCO'],correct:1,exp:'Save the Children co-leads the Global Education Cluster with UNICEF, providing coordination and technical support in humanitarian settings.'},
+      {q:'What does INEE stand for?',type:'mcq',opts:['International Network for Education Evaluation','Inter-agency Network for Education in Emergencies','International NGO Education Exchange','Inter-agency Network for Equity in Education'],correct:1,exp:'INEE — Inter-agency Network for Education in Emergencies — sets global minimum standards and hosts the ECD consultative group that Leena belongs to.'},
+      {q:'The INEE Minimum Standards cover how many domains?',type:'mcq',opts:['3','4','5','6'],correct:2,exp:'Five domains: Foundational Standards, Access & Learning Environment, Teaching & Learning, Teachers & Other Education Personnel, and Education Policy.'},
+      {q:'The UNICEF ECD Emergency Kit contains approximately how many items?',type:'mcq',opts:['15','25','37','50'],correct:2,exp:'37 items specifically designed to promote social interaction and address psychosocial needs in post-crisis environments.'},
+      {q:'What is the "3Ws" tool in cluster coordination?',type:'open',model:'The 3Ws (Who does What Where) tracks which organisations are implementing education activities in which locations — used to avoid duplication and identify geographic or thematic gaps.'},
+      {q:'Name two key differences between ECD programming in development vs emergency contexts.',type:'open',model:'Development: longer-term curriculum sequencing, government system integration, quality improvement focus. Emergencies: rapid material deployment (ECD kits), psychosocial support prioritisation, flexible delivery modalities, child protection integration, shorter programme cycles.'},
+    ]
+  },
+  cl:{
+    title:'Child Labour & Child Protection',icon:'🤝',badge:'🟢 ILO — Lead Agency',
+    bg:'linear-gradient(135deg,#2d4a1e 0%,#5c6b3a 100%)',
+    desc:'Leena served as ILO\'s Child Labour Coordinator in Syria for over four years — leading CPWG coordination, National Action Plan development and multi-agency data system integration.',
+    resources:[
+      {type:'ILO Framework',title:'IPEC — International Programme on Child Labour',desc:'The ILO\'s flagship programme — core framework Leena worked within in Syria.',url:'https://www.ilo.org/ipec'},
+      {type:'ILO Data',title:'Global Estimates of Child Labour — ILO Statistics',desc:'Country data, trend reports and sector-specific statistics used in programme design.',url:'https://www.ilo.org/global/topics/child-labour/'},
+      {type:'CPWG Tools',title:'Child Protection Working Group Resources',desc:'Cluster tools, templates and training materials for CPWG participation.',url:'https://www.cpcnetwork.org'},
+      {type:'Conventions',title:'ILO Conventions 182 & 138',desc:'Core ILO conventions on worst forms of child labour and minimum age.',url:'https://www.ilo.org/global/topics/child-labour/lang--en/index.htm'},
+    ],
+    jobs:[
+      {org:'ILO',title:'Child Labour Programme Officer, MENA Region',tags:['✓ Exceptional fit','Beirut / Remote','P3–P4'],url:'https://jobs.ilo.org'},
+      {org:'UNICEF',title:'Child Protection Specialist, Syria',tags:['✓ Strong fit','Damascus','12 months'],url:'https://www.unicef.org/careers'},
+      {org:'Save the Children',title:'Child Labour & Education Specialist, Jordan',tags:['✓ Good fit','Amman','Fixed-term'],url:'https://jobs.savethechildren.net'},
+    ],
+    prep:[
+      {q:'How did you coordinate child labour programming across multiple UN agencies in a conflict-affected country?',tip:'Reference ILO Syria CPWG focal point role, inter-agency meetings, liaising with UNICEF/WFP/UNHCR to mainstream child labour indicators. Be specific about the coordination mechanism and your role within it.'},
+      {q:'Walk us through how you developed the National Action Plan for Combating Child Labour in Syria.',tip:'Describe: commissioning research consultants, synthesising evidence, translating findings into short-term and long-term policy and programme recommendations. This is a flagship achievement — own it with precision.'},
+      {q:'How do you integrate child labour questions into existing UN data collection systems?',tip:'Describe reviewing UNICEF/WFP/UNHCR data systems and mainstreaming child labour indicators — periodic data gathering, trend analysis and pattern identification across agencies.'},
+      {q:'Describe an advocacy campaign you led on a complex child protection issue.',tip:'ILO Syria: advocacy campaigns, Multi-Service Platform training design, Child Friendly Spaces manual production. Include target audience, key messages and a measurable outcome.'},
+      {q:'How do you approach training labour inspectors and social workers on child labour identification?',tip:'Reference ILO Syria: reviewing training manuals, designing context-appropriate packages, organising workshops for CPWG members and government staff. Emphasise local adaptation and adult learning principles.'},
+      {q:'What is the relationship between child labour, education, and poverty and how does programming address all three?',tip:'Draw on cross-thematic work: ILO child labour, UNICEF ECD/education, UNDP youth employment. Show understanding of root causes and multi-sectoral response logic — you have lived evidence of all three.'},
+      {q:'How do you manage relationships with government ministries on sensitive issues like child labour in a conflict context?',tip:'Syria experience: engaging ministries diplomatically, respecting government ownership while maintaining international standards. Reference government partnership skills across multiple countries.'},
+      {q:'Describe your experience writing annual programme reports submitted to donors or HQ.',tip:'Reference ILO Syria annual report responsibility — composing comprehensive annual reports, presenting to management for evaluation. Also UNICEF Syria ECD reporting to all stakeholders.'},
+      {q:'How do you conduct a child labour situation analysis in a new country context?',tip:'Describe desk review of existing data, stakeholder interviews (as used in WHO Syria, USAID, World Bank roles), reviewing ILO global estimates, and validating data with national counterparts.'},
+      {q:'What tools do you use to monitor child labour trends across a programme lifecycle?',tip:'Describe ILO Syria: liaising with UNICEF/WFP/UNHCR data systems, periodic data gathering and analysis, CPWG reporting requirements. Connect to broader M&E experience across UNICEF and World Bank roles.'},
+      {q:'How do you ensure that Child Friendly Spaces and Multi-Service Platforms address child labour alongside other protection concerns?',tip:'Reference your ILO Syria work directly — producing the simplified manual for integrating child labour in MSPs and CFS. This is a concrete and distinctive achievement.'},
+      {q:'What are the particular child labour risks in conflict and displacement settings?',tip:'Draw on Syria experience: family economic pressure, disruption of school systems, recruitment by armed groups, agricultural and domestic labour risks for displaced children.'},
+      {q:'How do you approach capacity building for government counterparts on child labour legislation and enforcement?',tip:'ILO Syria: training for labour inspectors and government staff, designing packages for the CPWG and selected government officials. Discuss sustainability and national ownership.'},
+      {q:'Describe a time when you had to coordinate under significant constraints — logistical, political or security.',tip:'Syria 2017-2021 encompasses all of these. Describe maintaining programme continuity, remote coordination where needed, and keeping inter-agency relationships functional during active conflict.'},
+      {q:'How do you link child labour programming to broader social protection systems?',tip:'ILO\'s approach is inherently linked to social protection — address root causes through cash transfers, social assistance and family support alongside education reintegration.'},
+      {q:'What is your understanding of ILO\'s tripartite governance model and how does it affect programming?',tip:'ILO\'s tripartite structure (governments, employers, workers) means child labour programming must engage labour ministries, employers\' organisations and trade unions — not just child protection actors.'},
+      {q:'How do you document and disseminate lessons learned across a multi-year programme?',tip:'Reference ILO Syria annual reports, coordinating ILO missions, providing updates to HQ and ROAS. Discuss the value of institutional memory especially in volatile contexts.'},
+      {q:'What makes a successful inter-agency Child Protection Working Group meeting?',tip:'Structured agenda, pre-circulated data/3Ws, clear action points with owners and deadlines, strong facilitation, and follow-through accountability. Reference your Syria CPWG coordination role.'},
+      {q:'How would you design a child labour awareness campaign for a MENA audience?',tip:'Draw on UNDP Syria communication strategy (SWOT and KAP analysis, campaign design and evaluation), USAID social media content experience, and ILO Syria advocacy campaigns. Integrate Arabic language and cultural competence.'},
+      {q:'Describe your experience using open-source data and direct contact networks for research.',tip:'USAID Diaspora role: open-source research and direct contacts for diaspora data. ILO Syria: liaising with other agencies\' data systems. Show ability to triangulate information from multiple sources.'},
+    ],
+    test:[
+      {q:'Which ILO Convention addresses the worst forms of child labour?',type:'mcq',opts:['Convention 138','Convention 182','Convention 189','Convention 111'],correct:1,exp:'ILO Convention 182 (1999) on the Worst Forms of Child Labour is one of the most rapidly ratified ILO conventions.'},
+      {q:'ILO Convention 138 establishes:',type:'mcq',opts:['Maternity protection standards','Right to collective bargaining','Minimum age for employment','Standards for domestic workers'],correct:2,exp:'Convention 138 sets minimum age for admission to employment — generally 15 years (14 in developing countries).'},
+      {q:'Which agency leads the Child Protection Area of Responsibility in humanitarian response?',type:'mcq',opts:['ILO','UNHCR','UNICEF','WHO'],correct:2,exp:'UNICEF leads the Child Protection Area of Responsibility (AoR) within the Global Protection Cluster.'},
+      {q:'What is a Multi-Service Platform in ILO\'s Syria child labour context?',type:'open',model:'An integrated service delivery model providing multiple support services to vulnerable populations in a single accessible location. ILO supported integration of child labour identification and response within MSPs.'},
+      {q:'What are the key elements of a National Action Plan on child labour?',type:'open',model:'Situation analysis; legal/policy framework review; priority sectors and target groups; multi-sectoral strategies (education, social protection, legal enforcement, awareness); assigned responsibilities; timeline and budget; M&E framework; stakeholder coordination mechanisms.'},
+    ]
+  },
+  gender:{
+    title:'Gender Equality & Women\'s Empowerment',icon:'⚖️',badge:'🟡 UN Women / World Bank',
+    bg:'linear-gradient(135deg,#7a5c00 0%,#c9973a 100%)',
+    desc:'Leena conducted gender equality analysis for the World Bank in 2023, developing qualitative and quantitative indicators of women\'s workforce participation and mapping gender observatories across MENA and globally.',
+    resources:[
+      {type:'World Bank',title:'World Bank Gender Data Portal',desc:'Comprehensive open database for gender indicators — exactly what Leena used in her 2023 consultancy.',url:'https://genderdata.worldbank.org'},
+      {type:'UN Women',title:'UN Women Knowledge Hub',desc:'Programme design guidance, GEWE frameworks and country programming tools.',url:'https://www.unwomen.org/en/digital-library'},
+      {type:'ILO MENA',title:'ILO Women\'s Employment Statistics — MENA',desc:'Labour force participation data for the MENA region.',url:'https://www.ilo.org/regional/arabstates'},
+      {type:'OECD',title:'OECD Gender Observatory',desc:'International benchmarks and good practice models for national gender observatories.',url:'https://www.oecd.org/gender/'},
+    ],
+    jobs:[
+      {org:'UN Women',title:'Programme Specialist — GEWE, MENA',tags:['✓ Strong fit','Cairo / Remote','P3'],url:'https://jobs.undp.org'},
+      {org:'World Bank',title:'Gender Consultant — Social Protection, MENA',tags:['✓ Direct experience','Remote / Washington'],url:'https://jobs.worldbank.org'},
+      {org:'ILO',title:'Gender Specialist, Arab States Regional Office',tags:['Good fit','Beirut','P4'],url:'https://jobs.ilo.org'},
+    ],
+    prep:[
+      {q:'How did you develop gender indicators for national and international gender observatories?',tip:'Describe World Bank 2023: qualitative and quantitative analysis of good practice indicators, reviewing national and international observatories in MENA and globally, developing methodologies for data collection and indicator development.'},
+      {q:'What does a capacity-building and training needs assessment look like in practice for gender programming?',tip:'Link to World Bank consultancy TNA deliverables. Describe stakeholder interviews as primary data source and how findings shaped programme design.'},
+      {q:'How do you approach gender mainstreaming in programmes not primarily labelled as gender work?',tip:'Draw on cross-thematic work: child labour (ILO), ECD (UNICEF — women as primary caregivers), diaspora (USAID — women in diaspora communities). Show how you embedded gender across all programming.'},
+      {q:'What are the key challenges of measuring women\'s workforce participation in MENA contexts?',tip:'Discuss informal economy, social norms, national statistical limitations, definition of "work", unpaid care work. Reference ILO MENA knowledge and World Bank observatory findings.'},
+      {q:'Describe your experience with stakeholder interviews for gender-focused data collection.',tip:'World Bank 2023: conducting interviews with relevant government agencies and ECD experts. Also USAID diaspora consultations. Describe who you interviewed, how you synthesised findings, and how data influenced recommendations.'},
+      {q:'How do you distinguish between sex-disaggregated data and gender analysis?',tip:'Sex-disaggregated data shows numbers of men/women; gender analysis examines WHY differences exist and their implications for power, access and outcomes. Your World Bank gender observatory work required both.'},
+      {q:'What is a gender-responsive budget and why does it matter for programming?',tip:'A budget tracking how expenditure affects women and men differently. Relevant to your World Bank role and the financing dimensions of your ECD/education programming history.'},
+      {q:'How do you integrate gender considerations into ECD programming specifically?',tip:'ECD is inherently gendered: women are primary caregivers, girl children face different vulnerabilities, female teachers need support, mothers\' economic empowerment links to child outcomes. Draw on UNICEF Saudi Arabia and Syria ECD work.'},
+      {q:'Describe your approach to designing gender observatories in low-data environments.',tip:'Proxy indicators, qualitative data collection, civil society triangulation, participatory approaches. Reference your World Bank consultancy methodology and the data limitations you navigated.'},
+      {q:'How would you design a gender equality programme for Syrian diaspora communities?',tip:'Combine your USAID diaspora experience with your World Bank gender analysis expertise. Address diaspora-specific challenges: resettlement stress, shifting gender roles, legal status, access to services.'},
+      {q:'What international frameworks guide gender equality programming in humanitarian contexts?',tip:'UN SCR 1325 (Women, Peace and Security), CEDAW, Beijing Platform for Action, Sphere standards with gender dimensions, and Grand Bargain commitments to women\'s meaningful participation.'},
+      {q:'How do you measure the effectiveness of gender equality interventions?',tip:'Outcome indicators (participation rates, decision-making scores, economic independence measures), process indicators (quality of gender mainstreaming in programme design), and transformative indicators (changes in norms and power dynamics).'},
+      {q:'Describe a situation where you challenged gender norms in a programme context.',tip:'ILO Syria child labour work inherently challenged norms — girls\' domestic labour is often invisible. UNICEF Saudi Arabia kindergarten work in a conservative gender context. Show strategic courage and cultural sensitivity.'},
+      {q:'How do you engage men and boys in gender equality programming?',tip:'Engaging men and boys is essential for sustainable change. Draw on community mobilisation experience from Syria and diaspora engagement — designing messages for different audiences.'},
+      {q:'What is the relationship between gender equality and child development outcomes?',tip:'Strong evidence: maternal education, women\'s economic empowerment, gender-equal caregiving, and reduced GBV all directly improve child development outcomes. Connect your ECD and gender expertise — this intersection is a key strength.'},
+      {q:'How would you structure a gender mainstreaming capacity building workshop for a UN agency?',tip:'TNA first, then design: content (what gender mainstreaming means in this agency\'s context), tools (gender analysis frameworks, checklists), practice (applying to real scenarios), and follow-up (coaching, accountability). Reference trainer-of-trainers experience.'},
+    ],
+    test:[
+      {q:'What is a gender observatory?',type:'mcq',opts:['A UN satellite tracking GBV','An institution that collects and disseminates gender-disaggregated data and indicators','A training programme for gender focal points','A monitoring body for discrimination complaints'],correct:1,exp:'A gender observatory systematically collects, analyses and disseminates gender-disaggregated data and indicators to inform policy and programming.'},
+      {q:'The Beijing Platform for Action identified how many critical areas of concern?',type:'mcq',opts:['8','10','12','15'],correct:2,exp:'12 critical areas including education, health, violence, economy, power and decision-making, and media.'},
+      {q:'Gender mainstreaming means:',type:'mcq',opts:['Creating women-only programmes','Ensuring women lead all UN programmes','Integrating gender perspectives into all policies and programmes','Hiring equal numbers of men and women'],correct:2,exp:'Assessing implications for women and men of any planned action, making gender concerns an integral dimension of all work.'},
+      {q:'Name two quantitative and two qualitative indicators for a gender observatory on women\'s workforce participation in MENA.',type:'open',model:'Quantitative: (1) Female labour force participation rate by age/sector; (2) Gender wage gap. Qualitative: (1) Women\'s experiences of workplace discrimination (focus groups/interviews); (2) Employer perceptions of women\'s participation (KII with private sector).'},
+    ]
+  },
+  ecd:{
+    title:'Early Childhood Development',icon:'🧒',badge:'🟣 UNICEF / WHO Lead',
+    bg:'linear-gradient(135deg,#3d1a6e 0%,#8e44ad 100%)',
+    desc:'Leena is a UNICEF-certified Master ECD Trainer of Trainers — one of a small global cohort — with deployments in Rwanda, South Sudan, Swaziland and Saudi Arabia, and as a named INEE ECD consultative group member.',
+    resources:[
+      {type:'UNICEF',title:'ECD Emergency Kit Documentation',desc:'The 37-item ECD kit Leena trained professionals to deploy across multiple countries.',url:'https://www.unicef.org/early-childhood-development'},
+      {type:'WHO/UNICEF/WB',title:'Nurturing Care Framework',desc:'The global standard for ECD policy design — directly relevant to Leena\'s Saudi Arabia work.',url:'https://www.who.int/initiatives/nurturing-care-for-early-childhood-development'},
+      {type:'INEE',title:'INEE ECD Community of Practice',desc:'Leena is a member. Key networking, job leads and sector currency.',url:'https://inee.org/communities/early-childhood-development'},
+      {type:'UNICEF Agora',title:'ECD in Emergencies — Online Course',desc:'Free UNICEF CPD course for refreshing and documenting ECD emergency credentials.',url:'https://agora.unicef.org'},
+    ],
+    jobs:[
+      {org:'UNICEF',title:'ECD Specialist (P-4), Sub-Saharan Africa',tags:['✓ Exceptional fit','Multiple duty stations'],url:'https://www.unicef.org/careers'},
+      {org:'WHO',title:'Early Childhood Health Specialist, EMRO',tags:['✓ Strong fit','Cairo / Remote'],url:'https://www.who.int/careers'},
+      {org:'UNICEF',title:'Master Trainer — ECD in Emergencies, Standby Roster',tags:['✓ Direct match','Global / Deployable'],url:'https://www.unicef.org/careers'},
+    ],
+    prep:[
+      {q:'You are a UNICEF Master ECD Trainer — what does that certification involve and how have you applied it?',tip:'Describe the Standby Consultant / Master ECD Trainer in Emergencies certification (UNICEF New York, 2011). Explain the cascade training model and real deployments: Swaziland, Rwanda, South Sudan. This is rare — be proud and specific.'},
+      {q:'How do you address psychosocial support needs within ECD programmes post-crisis?',tip:'Draw on Swaziland training — 37 kit items, social interaction design, post-crisis psychosocial integration. Reference WHO Nurturing Care Framework (security and safety + responsive caregiving components) as your conceptual base.'},
+      {q:'Describe how you developed an ECD national strategy in coordination with government stakeholders.',tip:'UNICEF Syria ECD Officer role (2007-2009): coordinating with Syrian Commission for Family Affairs, MoE and MoH, creating funding proposals, designing M&E structure, conducting advocacy campaigns.'},
+      {q:'How do you conduct a training needs assessment for ECD practitioners in a new country context?',tip:'UNICEF Rwanda/South Sudan: rapid capacity assessment, adaptation of training materials, national-level training for education officers, NGO partners and ECD service providers.'},
+      {q:'What quality standards would you apply to kindergarten curriculum development in a MENA context?',tip:'UNICEF Saudi Arabia: GAK support, curriculum improvement, quality standards with measurement tools reflecting international approaches adapted to Saudi society. Balance international standards with cultural relevance.'},
+      {q:'How does brain development research inform your ECD programme design?',tip:'Reference Damascus ECD training introducing mothers and caregivers to brain development research. Connect to Nurturing Care Framework\'s evidence base: 1 million neural connections per second in early years.'},
+      {q:'Describe your approach to building the relationship between families and early childhood institutions.',tip:'UNICEF Saudi Arabia: specifically worked to "strengthen the relationship between families and the kindergarten." Discuss home visiting, parenting programmes, caregiver engagement as core ECD programme components.'},
+      {q:'How do you adapt the UNICEF ECD kit for different cultural and linguistic contexts?',tip:'You deployed the kit in Arabic-speaking Syria, Rwanda (Kinyarwanda), South Sudan (multilingual), Swaziland (Swati/English). Discuss facilitated localisation of materials while maintaining quality standards.'},
+      {q:'What is your approach to ECD advocacy with government decision-makers?',tip:'UNICEF Syria: advocacy campaigns, working with multiple ministries. Saudi Arabia: advocacy for national action plan. Rwanda/South Sudan: advocating for ECD kits. Show ability to make the evidence-based case at policy level.'},
+      {q:'How do you ensure continuity of ECD services during and after humanitarian crises?',tip:'Syria experience — ECD programming during active conflict, working with Child Friendly Spaces and MSPs. Discuss contingency planning, community-based alternatives, and staff safety protocols.'},
+      {q:'Describe your experience conducting ECD training at national scale.',tip:'UNICEF Rwanda: national-level training for Education Officers, Rwandan Education Board staff, NGOs. South Sudan: training Education Officials, ECD Trainers, volunteers and teachers.'},
+      {q:'What is your understanding of inclusive ECD and how have you applied it?',tip:'Your Intervention Specialist background (special needs, K-12, Cleveland School District) is directly relevant to inclusive ECD — a significant competitive advantage. Connect special education principles to ECD inclusivity standards.'},
+      {q:'How do you resource-mobilise for ECD programmes in underfunded humanitarian contexts?',tip:'UNICEF Syria ECD Officer: created funding proposals, reported to donors. R4D Lebanon ECD Financing Study: analysed ECD financing mechanisms. Show you understand the funding landscape.'},
+      {q:'Describe a time you had to adapt your training approach mid-delivery due to unexpected circumstances.',tip:'Any of your emergency deployments provide material here. Show flexibility, responsiveness, and the ability to maintain quality outcomes despite changing conditions.'},
+      {q:'How do you approach ECD programme design for children affected by trauma?',tip:'Trauma-informed ECD integrates psychosocial support, predictability and safety into all programming. Draw on post-crisis work in Swaziland, South Sudan, Rwanda and Syria — each with distinct trauma profiles.'},
+      {q:'What is the role of play in ECD programming, particularly in humanitarian settings?',tip:'Play is the primary mode of learning for young children. The UNICEF ECD kit\'s 37 items are play-based. Connect to psychosocial recovery — structured play as healing, unstructured play as developmental foundation.'},
+      {q:'How do you design an ECD supervisor training programme from scratch?',tip:'Reference UNICEF Saudi Arabia: designed professional development plan for teachers and supervisors in kindergartens, including alternative modalities. Describe TNA, competency frameworks and delivery sequencing.'},
+      {q:'Describe how ECD links to the broader humanitarian system — health, nutrition, protection and education clusters.',tip:'ECD sits at the intersection of multiple clusters. Draw on Syria experience coordinating with MoE AND MoH. Reference Nurturing Care Framework\'s multi-sector approach.'},
+      {q:'How do you measure child developmental outcomes in emergency settings?',tip:'Discuss appropriate assessment tools for crisis contexts, the UNICEF ECD monitoring framework, age-appropriate developmental milestones, and limitations of standardised tools in emergency settings.'},
+      {q:'What would you say distinguishes excellent ECD programming from merely adequate programming?',tip:'A values and expertise question. Speak from 20+ years: child-centred design, caregiver engagement, cultural responsiveness, evidence base, sustainability planning, and ability to maintain quality in the hardest conditions.'},
+    ],
+    test:[
+      {q:'The UNICEF ECD Emergency Kit was designed for which settings?',type:'mcq',opts:['Well-resourced kindergartens','Emergency or post-crisis environments','Private settings in OECD countries','Hospital-based units'],correct:1,exp:'Designed for emergency or post-crisis environments, with 37 items to promote social interaction and psychosocial wellbeing.'},
+      {q:'The Nurturing Care Framework is a joint initiative of:',type:'mcq',opts:['UNICEF, UNESCO and UNHCR','WHO, UNICEF and the World Bank','ILO, UNICEF and UNDP','WHO, UNESCO and the World Bank'],correct:1,exp:'WHO, UNICEF and the World Bank (2018), providing a roadmap for promoting early childhood development.'},
+      {q:'The five components of the Nurturing Care Framework are:',type:'mcq',opts:['Education, health, nutrition, shelter, WASH','Good health, adequate nutrition, security and safety, responsive caregiving, and early learning opportunities','Protection, inclusion, participation, non-discrimination, best interests','Cognitive, physical, social, emotional and language development'],correct:1,exp:'All five must work together for optimal child development — a holistic framework.'},
+      {q:'What is the key risk in a trainer-of-trainers model and how do you mitigate it?',type:'open',model:'Key risk: quality dilution as training cascades. Mitigation: standardised manuals with clear objectives; master trainer certification benchmarks; observation during cascade sessions; periodic refresher training; mentoring for new trainers; feedback loops to detect drift.'},
+      {q:'What does research say about brain development in the first 1,000 days?',type:'mcq',opts:['Language acquisition is the primary focus','90% of brain architecture is formed by age 5 with over 1 million neural connections formed per second — making this period critical for lifelong outcomes','Physical growth is the primary indicator','Social skills are the most important domain'],correct:1,exp:'The fastest brain development ever occurs in early years — over 1 million neural connections per second. This period has an outsized impact on all future learning, health and wellbeing.'},
+    ]
+  },
+  diaspora:{
+    title:'Diaspora Engagement & Migration',icon:'🌍',badge:'🔴 USAID / IOM Lead',
+    bg:'linear-gradient(135deg,#7a1a1a 0%,#c0392b 100%)',
+    desc:'Leena served as USAID Diaspora Engagement Specialist in 2023, leading stakeholder consultations, social media content strategy and event programming for diaspora communities connected to Lebanon.',
+    resources:[
+      {type:'USAID',title:'USAID Diaspora Engagement Policy',desc:'The policy framework Leena worked within — diaspora as development actors.',url:'https://www.usaid.gov/partnership-opportunities/diaspora'},
+      {type:'IOM',title:'IOM Migration Data Portal',desc:'Global migration statistics, country profiles and diaspora mapping tools.',url:'https://www.migrationdataportal.org'},
+      {type:'Methodology',title:'SWOT & KAP Analysis — Communications',desc:'Leena applied SWOT and KAP analysis at UNDP Syria for career guidance messaging.',url:'https://www.unicef.org/mena/reports'},
+    ],
+    jobs:[
+      {org:'IOM',title:'Migration Programme Officer — MENA Diaspora',tags:['✓ Strong fit','Beirut / Cairo'],url:'https://www.iom.int/careers'},
+      {org:'USAID',title:'Diaspora Engagement Advisor',tags:['✓ Direct experience','Washington / Remote'],url:'https://www.usajobs.gov'},
+    ],
+    prep:[
+      {q:'How did you engage diaspora communities as development actors in Lebanon?',tip:'USAID role: stakeholder consultations, event planning, securing speakers and attendees through networks, social media content for outreach. Emphasise trust-building alongside institutional coordination.'},
+      {q:'How do you identify diaspora engagement opportunities within existing programme scopes?',tip:'Draw on open-source research and direct-contact methodology from USAID. Reference SWOT and KAP approaches from UNDP Syria. Describe how you categorise opportunities: skills transfer, remittances, advocacy, investment.'},
+      {q:'Describe your experience using social media for programmatic communications in a humanitarian context.',tip:'USAID: Facebook, Instagram, Twitter content for diaspora outreach. UNDP Syria: KAP analysis informing communication strategy, campaign evaluation. Show measurement approach — not just content creation.'},
+      {q:'How do you manage events that bring together diaspora communities and government or institutional actors?',tip:'USAID diaspora events: using networks to secure speakers and attendees, logistics management, messaging coordination with the communications team.'},
+      {q:'What makes diaspora engagement programming sustainable beyond a single project cycle?',tip:'Institutional embedding, community ownership, diaspora organisation strengthening, government diaspora units, ongoing digital platforms. Draw on USAID Lebanon programme logic.'},
+      {q:'How do you approach diaspora mapping and segmentation for a new programme?',tip:'Demographics (age, gender, location, skills), engagement motivation (attachment, investment interest, skills transfer), and capacity (networks, resources, time). Reference USAID\'s open-source research methodology.'},
+      {q:'Describe your experience conducting stakeholder consultations for a policy or programme design process.',tip:'Draw on multiple roles: USAID diaspora consultations, World Bank gender expert interviews, ILO Syria inter-agency meetings, ESCWA working groups. Show systematic methodology and synthesis skills.'},
+      {q:'How do you measure the impact of diaspora engagement programming?',tip:'Short-term: reach, participation, sentiment. Medium-term: partnerships formed, resources mobilised, skills transferred. Long-term: development outcomes in communities of origin. Reference UNDP Syria campaign evaluation experience.'},
+      {q:'What role does language and cultural competence play in diaspora engagement?',tip:'Your Arabic fluency and Syrian background are directly relevant to Lebanese/Syrian diaspora engagement. Cultural insider knowledge enables trust-building that external actors cannot easily replicate.'},
+      {q:'How would you design a diaspora digital communication strategy from scratch?',tip:'KAP analysis first → platform selection → content strategy → engagement mechanisms → measurement. Draw on USAID Facebook/Instagram/Twitter work and UNDP SWOT approach.'},
+      {q:'Describe a situation where you had to navigate competing stakeholder interests in a community engagement context.',tip:'Diaspora communities are not homogeneous — political divisions, generational differences, gender dynamics. Reference the complexity of the Lebanon context and how you maintained impartiality as a USAID representative.'},
+      {q:'How do you connect diaspora engagement to broader development outcomes?',tip:'Diaspora as bridges: remittances fund family education and health; skills transfer builds national capacity; diaspora advocacy influences international policy. Connect to your ECD/education/gender programme experience.'},
+      {q:'What is your understanding of the Global Compact for Safe, Orderly and Regular Migration (GCM)?',tip:'The 2018 GCM is the first international framework on migration, with 23 objectives covering governance, protection, diaspora engagement and development. Show awareness of the global policy framework your USAID work operates within.'},
+    ],
+    test:[
+      {q:'What distinguishes diaspora engagement from standard community outreach?',type:'mcq',opts:['Diaspora engagement only uses digital platforms','It specifically targets populations living outside their country of origin as development partners','It is led exclusively by IOM','It focuses only on refugee populations'],correct:1,exp:'Diaspora engagement works with populations living outside their country of origin, recognising them as development actors through remittances, skills transfer, investment, advocacy and social capital.'},
+      {q:'KAP analysis stands for:',type:'mcq',opts:['Knowledge, Attitudes and Practices','Key Audience Profiling','Knowledge Assessment and Planning','Key Action Points'],correct:0,exp:'KAP (Knowledge, Attitudes and Practices) informs targeted communication strategies by understanding what a population knows, believes and does.'},
+      {q:'Describe the key components of an effective diaspora engagement strategy.',type:'open',model:'(1) Diaspora mapping and profiling; (2) Clear theory of change; (3) Multiple engagement channels; (4) Trust-building with community organisations; (5) Clear roles and incentives; (6) Two-way communication; (7) M&E framework tracking reach, quality and development outcomes.'},
+    ]
+  },
+  ph:{
+    title:'Public Health & Population Development',icon:'🏥',badge:'🟦 WHO / World Bank',
+    bg:'linear-gradient(135deg,#0a4a3a 0%,#16a085 100%)',
+    desc:'From WHO Syria reproductive health evaluations in 2005 to World Bank road safety and PopDev coordination 2022-23, Leena brings cross-agency health sector experience across evaluation, reporting and coordination.',
+    resources:[
+      {type:'WHO',title:'WHO Global Health Observatory',desc:'Data repository for health statistics and reproductive health indicators.',url:'https://www.who.int/data/gho'},
+      {type:'World Bank',title:'Global Road Safety Facility',desc:'The programme Leena coordinated road safety knowledge activities within.',url:'https://www.worldbank.org/en/topic/transport/brief/global-road-safety-facility'},
+      {type:'UNFPA',title:'Population & Development — UNFPA Resources',desc:'Core population data and reproductive health policy tools for MENA.',url:'https://www.unfpa.org/data'},
+    ],
+    jobs:[
+      {org:'WHO',title:'Programme Officer — Health Emergencies, EMRO',tags:['Good fit','Cairo'],url:'https://www.who.int/careers'},
+      {org:'World Bank',title:'Population & Development Consultant, MENA',tags:['✓ Direct experience','Remote'],url:'https://jobs.worldbank.org'},
+    ],
+    prep:[
+      {q:'Describe a health programme evaluation you led — methodology, findings and how they were used.',tip:'WHO Syria 2005: multi-agency reproductive health evaluation, quantitative and qualitative reports, summarising training activities from different executing agencies. Describe your methodology and how findings were used.'},
+      {q:'How do you coordinate cross-sector knowledge and learning events at the global level?',tip:'World Bank PopDev: road safety high-level events, cross-GP liaison, report drafting and stakeholder consultation. Describe pre-event preparation, during-event facilitation, and post-event follow-through.'},
+      {q:'What is your experience with budget management in a programme coordination role?',tip:'UNDP Syria Career Guidance: explicit budget management responsibility. UNICEF Syria ECD: funding proposals including financial planning. Show comfort with financial accountability alongside programme delivery.'},
+      {q:'How do you evaluate the results of a communications campaign and report to stakeholders?',tip:'UNDP Syria: evaluated Career Guidance Centre campaign, disseminated reports to stakeholders indicating increased usage. WHO Syria: quantitative and qualitative training evaluation reports.'},
+      {q:'What is your understanding of the road safety programming landscape at the World Bank?',tip:'Global Road Safety Facility operates within the Transport GP. Road safety is a PopDev issue — mortality, disability, economic loss. Your role coordinated knowledge activities, events and reports within this programme.'},
+      {q:'How do you approach reproductive health programme evaluation in a conservative cultural context?',tip:'WHO Syria 2005: navigating reproductive health topics required cultural sensitivity, appropriate data collection methods, and trusted intermediaries. Show how you maintained quality standards while being culturally competent.'},
+      {q:'How do you liaise across different technical sectors and Global Practices within a large institution like the World Bank?',tip:'World Bank PopDev: liaising with other sectors and GPs internally and externally, acting as a focal point. Describe specific coordination mechanisms — meetings, shared platforms, cross-GP working groups.'},
+      {q:'Describe your experience with high-level event organisation for a UN or development institution.',tip:'World Bank: delivered "organisational support for high-level event on road safety and financial aid." Describe planning timeline, stakeholder management, logistics, and follow-through documentation.'},
+      {q:'How do you produce knowledge products — blogs, reports, briefs — for a development institution audience?',tip:'World Bank PopDev: drafting reports and blogs, knowledge and learning activities. Reference also ILO Syria annual reports and WHO Syria evaluation reports. Show writing as a professional strength.'},
+      {q:'What is the demographic dividend and how is it relevant to MENA development programming?',tip:'Working-age population larger than dependents creates economic potential if education, health and labour market access are addressed. Your ECD/education/gender/labour work all feeds into enabling this dividend.'},
+      {q:'How do you use data to make the case for investment in health or population programming?',tip:'WHO Syria evaluation data, World Bank road safety statistics, PopDev trend analysis, UNDP Syria Career Guidance Centre usage data. Show you can translate data into evidence-based advocacy for resources.'},
+      {q:'Describe your experience working across UN and World Bank systems — key similarities and differences.',tip:'You have worked in both systems. Show you understand different mandates, governance structures, funding mechanisms and working cultures — a distinctive multi-system perspective.'},
+      {q:'How would you design a public health communication campaign for a MENA audience?',tip:'Draw on UNDP Syria communication strategy (SWOT, KAP, campaign design and evaluation), USAID social media experience, and WHO Syria reproductive health work. Show how you adapt messaging for different target groups.'},
+      {q:'What role does M&E play in adaptive management of health or population programmes?',tip:'Real-time data enables course correction. Reference ILO Syria periodic data gathering, UNICEF Syria risk analysis and reporting structure, and World Bank coordination role. Show M&E as a decision-support tool, not just compliance.'},
+      {q:'How do you manage relationships with government focal points across different line ministries simultaneously?',tip:'Syria experience spans MoE, MoH, Ministry of Labour, and Syrian Commission for Family Affairs across multiple organisations and years. Show ability to maintain productive relationships across government simultaneously.'},
+    ],
+    test:[
+      {q:'WHO\'s Eastern Mediterranean Regional Office (EMRO) covers how many member states?',type:'mcq',opts:['15','18','22','26'],correct:2,exp:'EMRO provides technical support to 22 member states in the Eastern Mediterranean Region.'},
+      {q:'The World Bank\'s Global Road Safety Facility sits within which sector?',type:'mcq',opts:['Health and Population','Transport','Urban Development','Social Protection'],correct:1,exp:'GRSF sits within the Transport Global Practice — reflecting road safety as fundamentally a transport and infrastructure challenge.'},
+      {q:'What is the demographic dividend and why is it relevant to MENA?',type:'open',model:'A demographic dividend occurs when the working-age population is larger than dependents, creating economic potential if that workforce is educated, healthy and employed. MENA\'s large youth population represents a potential dividend if education, ECD, gender equality and labour market challenges are addressed — directly connecting Leena\'s cross-sectoral expertise.'},
+    ]
+  }
+};
+
+const TIMELINE = [
+  {date:'Aug 2024–Present',org:'International Newcomers School',title:'ESL Teacher / Case Manager',loc:'Westlake, OH, USA'},
+  {date:'Jul–Nov 2023',org:'USAID',title:'Diaspora Engagement Specialist',loc:'Lebanon / Remote'},
+  {date:'Feb–Jun 2023',org:'World Bank',title:'Gender Equality Consultant',loc:'MENA Region'},
+  {date:'May 2022–Jul 2023',org:'World Bank',title:'Public Health & Population Development',loc:'Global'},
+  {date:'Jun 2017–Dec 2021',org:'ILO',title:'Child Labour Coordinator & Programme Officer',loc:'Syria'},
+  {date:'Feb–Aug 2016',org:'ESCWA / UNOPS',title:'Education & ECD Senior Expert',loc:'Lebanon'},
+  {date:'Jan–Aug 2015',org:'UNICEF',title:'ECD Senior Expert',loc:'Saudi Arabia'},
+  {date:'Jun–Jul 2014',org:'Save the Children',title:'Education & ECD Consultant',loc:'Lebanon'},
+  {date:'Feb–Apr 2014',org:'UNICEF',title:'Developmental Consultant',loc:'Rwanda'},
+  {date:'Jul–Oct 2013',org:'UNICEF',title:'Developmental Consultant',loc:'South Sudan'},
+  {date:'Oct–Dec 2011',org:'UNICEF',title:'ECD Consultant',loc:'Swaziland'},
+  {date:'Jan 2007–Jan 2009',org:'UNICEF Syria',title:'Early Childhood Development Officer',loc:'Damascus, Syria'},
+  {date:'Jan–Oct 2009',org:'UNDP',title:'Consultant — Career Guidance',loc:'Syria'},
+  {date:'Nov 2005–Jan 2006',org:'WHO',title:'Consultant — Reproductive Health Evaluation',loc:'Syria'},
+  {date:'Aug 2002–Jun 2005',org:'Cleveland School District',title:'Intervention Specialist K–12',loc:'Cleveland, OH, USA'},
+];
+
+// ── STATE ──
+let currentTheme = 'eie';
+let testState = {idx:0, score:0, answered:false};
+
+// ── NAV ──
+function showMain(name, navEl){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('screen-'+name).classList.add('active');
+  window.scrollTo(0,0);
+  if(navEl){ document.querySelectorAll('.main-nav a').forEach(a=>a.classList.remove('active')); navEl.classList.add('active'); }
+  if(name==='profile') buildTimeline();
+}
+function goHome(navEl){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('screen-home').classList.add('active');
+  window.scrollTo(0,0);
+  if(navEl){ document.querySelectorAll('.main-nav a').forEach(a=>a.classList.remove('active')); navEl.classList.add('active'); }
+}
+function openTheme(key){
+  currentTheme = key;
+  const d = THEMES[key];
+  document.getElementById('theme-hero-block').style.background = d.bg;
+  document.getElementById('theme-hero-block').setAttribute('data-icon', d.icon);
+  document.getElementById('theme-lead-badge').textContent = d.badge;
+  document.getElementById('theme-title').textContent = d.title;
+  document.getElementById('theme-desc').textContent = d.desc;
+  // reset tabs
+  document.querySelectorAll('.tab').forEach((t,i)=>{ t.classList.remove('active'); if(i===0)t.classList.add('active'); });
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('panel-learn').classList.add('active');
+  buildLearn(d);
+  buildJobs(d);
+  buildPrep(d);
+  buildTest(d);
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('screen-theme').classList.add('active');
+  window.scrollTo(0,0);
+}
+function switchTab(btn, panelId){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('panel-'+panelId).classList.add('active');
+}
+
+// ── BUILD CONTENT ──
+function buildLearn(d){
+  document.getElementById('learn-content').innerHTML = d.resources.map(r=>`
+    <div class="resource-card">
+      <div class="rtype">${r.type}</div>
+      <h4>${r.title}</h4>
+      <p>${r.desc}</p>
+      <a class="rlink" href="${r.url}" target="_blank">Open resource →</a>
+    </div>`).join('');
+}
+function buildJobs(d){
+  document.getElementById('jobs-content').innerHTML = d.jobs.map(j=>`
+    <div class="job-card">
+      <div>
+        <div class="job-org">${j.org}</div>
+        <h4>${j.title}</h4>
+        <div class="job-meta">${j.tags.map(t=>`<span class="mchip ${t.startsWith('✓')?'good':''}">${t}</span>`).join('')}</div>
+      </div>
+      <a class="apply-btn" href="${j.url}" target="_blank">View Role</a>
+    </div>`).join('');
+}
+function buildPrep(d){
+  document.getElementById('iadv-theme-name').textContent = d.title;
+  document.getElementById('prep-heading').textContent = d.prep.length + ' Interview Questions with Coaching Notes';
+  document.getElementById('prep-content').innerHTML = d.prep.map((p,i)=>{
+    const safeQ = p.q.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+    return `<div class="prep-qcard" id="pqc-${i}">
+      <div class="prep-qheader" onclick="togglePrepQ(${i})">
+        <div style="flex:1">
+          <div class="prep-qnum">Question ${String(i+1).padStart(2,'0')} of ${d.prep.length}</div>
+          <div class="prep-qtext">&ldquo;${safeQ}&rdquo;</div>
+        </div>
+        <div class="prep-toggle-icon">&#8964;</div>
+      </div>
+      <div class="prep-body">
+        <div class="prep-tip-box">&#128161; <strong>Coaching tip:</strong> ${p.tip}</div>
+        <button class="ask-advisor-btn" style="margin-top:12px" data-qidx="${i}" onclick="askAdvisorQ(event,${i})">
+          <span class="adv-dot"></span> Ask Your Advisor about this question
+        </button>
+      </div>
+    </div>`;
+  }).join('');
+}
+function togglePrepQ(i){
+  const c = document.getElementById('pqc-'+i);
+  c.classList.toggle('open');
+}
+function toggleInlineAdvisor(){
+  document.getElementById('prep-inline-adv').classList.toggle('open');
+  if(document.getElementById('prep-inline-adv').classList.contains('open')){
+    document.getElementById('prep-inline-adv').scrollIntoView({behavior:'smooth',block:'nearest'});
+  }
+}
+function askAdvisorQ(e, idx){
+  e.stopPropagation();
+  const question = THEMES[currentTheme].prep[idx].q;
+  const adv = document.getElementById('prep-inline-adv');
+  adv.classList.add('open');
+  document.getElementById('iadv-input').value = 'Help me answer: "' + question + '"';
+  document.getElementById('iadv-input').focus();
+  adv.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function buildTimeline(){
+  document.getElementById('timeline').innerHTML = TIMELINE.map(e=>`
+    <div class="exp-item">
+      <div class="exp-date">${e.date}</div>
+      <div><div class="exp-org">${e.org}</div><div class="exp-title">${e.title}</div><div class="exp-loc">${e.loc}</div></div>
+    </div>`).join('');
+}
+
+// ── TEST ──
+function buildTest(d){
+  testState = {idx:0, score:0, answered:false};
+  renderTestQ(d);
+}
+function renderTestQ(d){
+  const tests = d.test;
+  const i = testState.idx;
+  const pct = Math.round((i/tests.length)*100);
+  document.getElementById('prog-fill').style.width = pct+'%';
+  document.getElementById('prog-text').textContent = i+' / '+tests.length;
+  if(i>=tests.length){ showResults(tests.length); return; }
+  const q = tests[i];
+  testState.answered = false;
+  let html = `<div class="test-question"><div class="q-eyebrow">${q.type==='open'?'Open Question':'Multiple Choice'} · ${currentTheme.toUpperCase()}</div><div class="q-text">${q.q}</div>`;
+  if(q.type==='mcq'){
+    html += `<div class="answer-options">${q.opts.map((o,oi)=>`
+      <div class="answer-opt" onclick="selectAnswer(this,${oi},${q.correct},'${escQ(q.exp)}')">
+        <div class="opt-letter">${'ABCD'[oi]}</div>
+        <div class="opt-text">${o}</div>
+      </div>`).join('')}</div>
+      <div class="q-feedback" id="qfb"></div>`;
+  } else {
+    html += `<div class="open-answer"><textarea id="open-ans" placeholder="Type your answer here…"></textarea></div>
+      <div class="ai-output-box" id="open-fb" style="display:none"><div class="ai-output-tag">Model Answer</div><div id="open-fb-text" style="font-size:13px;line-height:1.75"></div></div>`;
+  }
+  html += `<div class="test-nav">`;
+  if(q.type==='open') html += `<button class="ai-btn" onclick="submitOpen('${escQ(q.model)}')">✦ Show Model Answer</button>`;
+  html += `<button class="ai-btn" id="next-btn" style="display:none;margin-left:auto" onclick="nextQ()">Next Question →</button>
+    ${i===tests.length-1?'':''}
+    </div></div>`;
+  document.getElementById('test-content').innerHTML = html;
+}
+function escQ(s){ return s.replace(/'/g,"&#39;").replace(/\n/g,' '); }
+function selectAnswer(el, chosen, correct, exp){
+  if(testState.answered) return;
+  testState.answered = true;
+  document.querySelectorAll('.answer-opt').forEach((o,i)=>{
+    if(i===correct) o.classList.add('correct');
+    else if(i===chosen && chosen!==correct) o.classList.add('wrong');
+  });
+  if(chosen===correct) testState.score++;
+  const fb = document.getElementById('qfb');
+  fb.className = 'q-feedback visible '+(chosen===correct?'correct-fb':'wrong-fb');
+  fb.innerHTML = (chosen===correct?'✓ Correct! ':'✗ Not quite. ')+exp;
+  document.getElementById('next-btn').style.display='inline-flex';
+}
+function submitOpen(model){
+  const ans = document.getElementById('open-ans').value;
+  const fb = document.getElementById('open-fb');
+  fb.style.display='block';
+  document.getElementById('open-fb-text').innerHTML = model;
+  testState.answered=true;
+  testState.score += 0.5;
+  document.getElementById('next-btn') && (document.getElementById('next-btn').style.display='inline-flex');
+  // add next btn if missing
+  const nav = document.querySelector('.test-nav');
+  if(!document.getElementById('next-btn')){
+    const nb = document.createElement('button');
+    nb.className='ai-btn'; nb.id='next-btn'; nb.style.marginLeft='auto';
+    nb.textContent='Next Question →'; nb.onclick=nextQ;
+    nav.appendChild(nb);
+  } else { document.getElementById('next-btn').style.display='inline-flex'; }
+}
+function nextQ(){
+  testState.idx++;
+  renderTestQ(THEMES[currentTheme]);
+}
+function showResults(total){
+  const pct = Math.round((testState.score/total)*100);
+  const grade = pct>=80?'Excellent':'pct>=60'?'Good':'Keep practising';
+  document.getElementById('test-content').innerHTML = `
+    <div class="results-card">
+      <div style="font-size:13px;font-weight:600;color:var(--muted);letter-spacing:.08em;text-transform:uppercase">Test Complete</div>
+      <div class="results-ring">${pct}%</div>
+      <div class="results-sub">${pct>=80?'Excellent command of this sector.':pct>=60?'Good foundation — review the highlighted areas.':'Keep studying — use the Learn & Prep tabs to strengthen this area.'}</div>
+      <div class="results-breakdown">
+        <div class="score-row"><div class="score-label">Overall Score</div><div class="score-bar"><div class="score-fill" style="width:${pct}%"></div></div><div class="score-pct">${pct}%</div></div>
+      </div>
+      <button class="ai-btn" onclick="buildTest(THEMES[currentTheme])">↺ Retake Test</button>
+    </div>`;
+  document.getElementById('prog-fill').style.width='100%';
+  document.getElementById('prog-text').textContent = total+' / '+total;
+}
+
+// ── INLINE ADVISOR ──
+const inlineHistory = [];
+async function sendInline(){
+  const input = document.getElementById('iadv-input');
+  const msg = input.value.trim();
+  if(!msg) return;
+  input.value = '';
+  const msgs = document.getElementById('iadv-msgs');
+  const ub = document.createElement('div'); ub.className='iadv-msg user'; ub.textContent=msg;
+  msgs.appendChild(ub);
+  inlineHistory.push({role:'user',content:msg});
+  const tb = document.createElement('div'); tb.className='iadv-msg bot';
+  tb.innerHTML='<div class="adv-typing"><span></span><span></span><span></span></div>';
+  msgs.appendChild(tb); msgs.scrollTop=msgs.scrollHeight;
+  const d = THEMES[currentTheme];
+  try{
+    const resp = await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        model:'claude-sonnet-4-6', max_tokens:600,
+        system:`You are Leena Rammah's personal AI Technical Advisor embedded in the ${d.title} section of her humanitarian career navigator. You are an expert in UN/INGO work in this sector and know Leena's CV in detail. Provide expert, specific, actionable advice. Be direct, warm, expert and concise (2-4 paragraphs max). Always ground advice in Leena's actual experience.\n\nLeena's CV:\n${LEENA_CV}\n\nCurrent sector: ${d.title}`,
+        messages:inlineHistory
+      })
+    });
+    const data = await resp.json();
+    const text = data.content?.map(b=>b.text||'').join('')||'[No response]';
+    inlineHistory.push({role:'assistant',content:text});
+    tb.innerHTML=''; tb.textContent=text;
+  }catch(e){
+    tb.textContent='AI advisor available in the live platform. I can help you craft your answer, apply a scenario, or deepen your understanding of this question in relation to your specific experience.';
+  }
+  msgs.scrollTop=msgs.scrollHeight;
+}
+var iadvInput=document.getElementById('iadv-input');if(iadvInput)iadvInput.addEventListener('keydown',function(e){if(e.key==='Enter')sendInline();});
+
+// ── AI TOOLS ──
+async function callAI(prompt, outputId, typingId, resultId, copyBtnId){
+  const out = document.getElementById(outputId);
+  const typing = document.getElementById(typingId);
+  const result = document.getElementById(resultId);
+  out.classList.add('visible');
+  typing.style.display='flex';
+  result.style.display='none';
+  if(copyBtnId) document.getElementById(copyBtnId).style.display='none';
+  try{
+    const resp = await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        model:'claude-sonnet-4-6', max_tokens:1000,
+        messages:[{role:'user',content:prompt}]
+      })
+    });
+    const data = await resp.json();
+    const text = data.content?.map(b=>b.text||'').join('')||'[No response]';
+    typing.style.display='none';
+    result.style.display='block';
+    result.innerHTML = text.replace(/\n/g,'<br>').replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>');
+    if(copyBtnId) document.getElementById(copyBtnId).style.display='inline-flex';
+  } catch(e){
+    typing.style.display='none';
+    result.style.display='block';
+    result.innerHTML='<em style="color:var(--muted)">AI response unavailable in preview. In the live platform, this generates a full personalised response using Leena\'s CV and the job details.</em>';
+    if(copyBtnId) document.getElementById(copyBtnId).style.display='none';
+  }
+}
+
+function runSuitability(){
+  const title = document.getElementById('suit-title').value||'this role';
+  const jd = document.getElementById('suit-jd').value||'[No JD provided]';
+  const prompt = `You are a senior UN/INGO recruitment advisor. Analyse this candidate's suitability for the role and produce a structured report.
+
+CANDIDATE CV SUMMARY:
+${LEENA_CV}
+
+JOB TITLE: ${title}
+JOB DESCRIPTION: ${jd}
+
+Produce a suitability report with:
+1. Overall match score (X/100) with a one-sentence verdict
+2. Scoring breakdown (show 4-5 criteria with score out of 20 each, formatted as: **Criterion**: X/20 — explanation)
+3. **Key strengths** — 3 bullet points of Leena's strongest matching credentials for this specific role
+4. **Gaps to address** — 2-3 honest gaps or areas to strengthen, with practical suggestions
+5. **Recommendation** — whether to apply, and what angle to lead with
+
+Be honest, specific and reference her actual experience. Use a professional advisory tone.`;
+  callAI(prompt,'suit-output','suit-typing','suit-result',null);
+}
+
+function generateCoverLetter(){
+  const title = document.getElementById('cl-title').value||'the position';
+  const jd = document.getElementById('cl-jd').value||'';
+  const tone = document.getElementById('cl-tone').value;
+  const prompt = `You are a professional cover letter writer specialising in UN and INGO applications. Write a compelling, authentic cover letter for Leena Rammah.
+
+LEENA'S CV:
+${LEENA_CV}
+
+ROLE: ${title}
+KEY REQUIREMENTS FROM JD: ${jd||'Not provided — draw on typical requirements for this type of role'}
+TONE: ${tone}
+
+Write a full cover letter (3-4 paragraphs) that:
+- Opens with a hook specific to this organisation and role (not "I am writing to apply for...")
+- Draws on Leena's most relevant and impressive specific experience for this role
+- Addresses any career break or transition naturally and confidently
+- Shows genuine sector knowledge and passion
+- Closes with a confident, specific call to action
+- Uses ${tone} tone throughout
+- Is approximately 300-350 words
+
+Do NOT use generic phrases. Every sentence should feel specific to Leena and this role.`;
+  callAI(prompt,'cl-output','cl-typing','cl-result','cl-copy');
+}
+
+function tweakCV(){
+  const title = document.getElementById('cv-title').value||'the role';
+  const jd = document.getElementById('cv-jd').value||'';
+  const prompt = `You are a senior CV consultant specialising in UN and INGO applications. Provide specific, actionable CV optimisation recommendations for Leena Rammah applying for this role.
+
+LEENA'S CV:
+${LEENA_CV}
+
+TARGET ROLE: ${title}
+KEY COMPETENCIES REQUIRED: ${jd||'Use typical competencies for this type of role'}
+
+Provide:
+1. **Profile/Summary rewrite** — Rewrite her opening profile section to lead with the most relevant credentials for THIS role (2-3 sentences)
+2. **Experience reordering** — Which roles to feature prominently and which to de-emphasise, with rationale
+3. **Bullet point improvements** — Pick 3 specific bullets from her CV and rewrite them to be stronger (quantified, outcome-focused, keyword-rich)
+4. **Keywords to add** — List 6-8 specific keywords from the JD/sector that should appear in her CV but currently don't or are underemphasised
+5. **Gap framing** — If there are career gaps or transitions, how to frame them positively
+6. **ATS tip** — One specific tip for passing applicant tracking systems for this type of role
+
+Be specific, reference her actual experience, and make each recommendation actionable.`;
+  callAI(prompt,'cv-output','cv-typing','cv-result','cv-copy');
+}
+
+// ── AI ADVISOR ──
+const advisorHistory = [];
+function toggleAdvisor(){
+  const panel = document.getElementById('ai-panel');
+  panel.classList.toggle('open');
+}
+async function sendAdvisor(){
+  const input = document.getElementById('ai-input');
+  const msg = input.value.trim();
+  if(!msg) return;
+  input.value='';
+  const msgs = document.getElementById('ai-messages');
+  // user bubble
+  const ub = document.createElement('div');
+  ub.className='ai-msg user'; ub.textContent=msg;
+  msgs.appendChild(ub);
+  advisorHistory.push({role:'user',content:msg});
+  // typing
+  const tb = document.createElement('div');
+  tb.className='ai-msg bot';
+  tb.innerHTML='<div class="ai-typing-dots"><span></span><span></span><span></span></div>';
+  msgs.appendChild(tb);
+  msgs.scrollTop=msgs.scrollHeight;
+  try{
+    const resp = await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        model:'claude-sonnet-4-6', max_tokens:1000,
+        system:`You are Leena Rammah's personal AI Technical Advisor — an expert in UN/INGO humanitarian and development work. You know Leena's CV in detail and provide expert, specific, actionable advice. You are knowledgeable about: UN system, ILO, UNICEF, UNDP, WHO, World Bank, USAID, INEE, Education in Emergencies, Child Labour, ECD, Gender Equality, Diaspora Engagement, humanitarian coordination, cluster system, interview techniques, cover letters, CV writing for UN roles, and sector policy. Always reference Leena's actual experience when relevant. Be direct, warm, expert and concise.\n\nLeena's CV:\n${LEENA_CV}`,
+        messages:advisorHistory
+      })
+    });
+    const data = await resp.json();
+    const text = data.content?.map(b=>b.text||'').join('')||'[No response]';
+    advisorHistory.push({role:'assistant',content:text});
+    tb.innerHTML='';
+    tb.textContent=text;
+  } catch(e){
+    tb.textContent='AI advisor is available in the live platform. I can answer questions about UN systems, your CV, interview strategy, sector knowledge and more.';
+  }
+  msgs.scrollTop=msgs.scrollHeight;
+}
+document.getElementById('ai-input').addEventListener('keydown',e=>{ if(e.key==='Enter')sendAdvisor(); });
+
+// init
+buildTimeline();
+// q-card toggle (used in prep tab via click handler set in buildPrep)
+
+function copyText(id){var el=document.getElementById(id);var text=el.innerText||el.textContent;if(navigator.clipboard)navigator.clipboard.writeText(text).catch(function(){});}
+</script>
+</body>
+</html>
